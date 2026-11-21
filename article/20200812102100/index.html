@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>MySQL 存储过程 | www.faddenyin.com</title>
+    <meta name="description" content="MySQL 存储过程" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">MySQL 存储过程</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h1>存储过程的创建和调用</h1>
+<p>存储过程就是具有名字的一段代码，用来完成一个特定的功能。</p>
+<p>创建的存储过程保存在数据库的数据字典中。</p>
+<h1>简单使用</h1>
+<p>例子一：</p>
+<pre><code>mysql&gt; delimiter $$
+mysql&gt; create procedure in_param(in p_in int)
+    -&gt; begin
+    -&gt; 　　select p_in;
+    -&gt; 　　set p_in=2;
+    -&gt;    select P_in;
+    -&gt; end$$
+mysql&gt; delimiter ;
+mysql&gt; set @p_in=1;
+mysql&gt; call in_param(@p_in);
+</code></pre>
+<p>例子二：</p>
+<pre><code>mysql &gt; DELIMITER //  
+mysql &gt; CREATE PROCEDURE proc1 --name存储过程名  
+     -&gt; (IN parameter1 INTEGER)   
+     -&gt; BEGIN   
+     -&gt; DECLARE variable1 CHAR(10);   
+     -&gt; IF parameter1 = 17 THEN   
+     -&gt; SET variable1 = 'birds';   
+     -&gt; ELSE 
+     -&gt; SET variable1 = 'beasts';   
+     -&gt; END IF;   
+     -&gt; INSERT INTO table1 VALUES (variable1);  
+     -&gt; END   
+     -&gt; //  
+mysql &gt; DELIMITER ;
+</code></pre>
+<h1>基本语法</h1>
+<h2>变量</h2>
+<p>变量的<span style="color:red">数据类型</span>为 MySQL 的数据类型，如: int, float, date,varchar(length)</p>
+<ul>
+<li>
+<p>变量定义</p>
+<pre><code>DECLARE variable_name [,variable_name...] datatype [DEFAULT value];
+
+//例子
+DECLARE l_int int unsigned default 4000000;  
+DECLARE l_numeric number(8,2) default 9.95;  
+DECLARE l_date date default '1999-12-31';  
+DECLARE l_datetime datetime default '1999-12-31 23:59:59';  
+DECLARE l_varchar varchar(255) default 'This will not be padded';
+</code></pre>
+</li>
+<li>
+<p>变量赋值</p>
+<pre><code>set 变量名 = 表达式值 [,variable_name = expression ...]
+
+//例子
+set variable1 = 'birds'; 
+set var=parameter+1;  
+set v=v+1;
+</code></pre>
+</li>
+<li>
+<p>用户变量</p>
+<pre><code>//在MySQL客户端使用用户变量
+
+mysql &gt; SELECT 'Hello World' into @x;  
+mysql &gt; SELECT @x;  
+
+mysql &gt; SET @y='Goodbye Cruel World';  
+mysql &gt; SELECT @y; 
+
+mysql &gt; SET @z=1+2+3;  
+mysql &gt; SELECT @z; 
+
+//在存储过程中使用用户变量
+mysql &gt; CREATE PROCEDURE GreetWorld( ) SELECT CONCAT(@greeting,' World');  
+mysql &gt; SET @greeting='Hello';  
+mysql &gt; CALL GreetWorld( );  
+
+//在存储过程间传递全局范围的用户变量
+mysql&gt; CREATE PROCEDURE p1()   SET @last_procedure='p1';  
+mysql&gt; CREATE PROCEDURE p2() SELECT CONCAT('Last procedure was ',@last_procedure);  
+mysql&gt; CALL p1();  
+mysql&gt; CALL p2();  
+</code></pre>
+<p>注意:</p>
+<ol>
+<li>用户变量名一般以@开头</li>
+<li>滥用用户变量会导致程序难以理解及管理</li>
+</ol>
+</li>
+</ul>
+<h2>控制语句</h2>
+<ul>
+<li>
+<p>if-then-else 语句</p>
+<pre><code>if parm=0 then 
+    insert into t values(17);  
+end if;  
+</code></pre>
+</li>
+<li>
+<p>case 语句</p>
+<pre><code>declare age int;  
+set age=parameter+1;  
+case age  
+    when 0 then   
+        insert into t values(17);  
+    when 1 then   
+        insert into t values(18);  
+    else   
+        insert into t values(19);  
+end case; 
+</code></pre>
+</li>
+<li>
+<p>while ···· end while</p>
+<pre><code>declare parameter int;  
+set parameter=0;  
+while parameter&lt;6 do  
+    insert into t values(parameter);  
+    set parameter=parameter+1;  
+end while; 
+</code></pre>
+</li>
+<li>
+<p>repeat ···· end repeat</p>
+<p>它在执行操作后检查结果，而 while 则是执行前进行检查。</p>
+<pre><code>repeat  
+    insert into t values(v);  
+    set v=v+1;  
+until v&gt;=5  
+end repeat;  
+</code></pre>
+</li>
+<li>
+<p>loop ···· endloop</p>
+<p>loop 循环不需要初始条件，这点和 while 循环相似，同时和 repeat 循环一样不需要结束条件, leave 语句的意义是离开循环。</p>
+<pre><code>declare v int;  
+set v=0;  
+LOOP_LABLE:loop  
+    insert into t values(v);  
+    set v=v+1;  
+    if v &gt;=5 then 
+        leave LOOP_LABLE;  
+    end if;  
+end loop;  
+</code></pre>
+<p>PS：</p>
+<p><span style="color:red">LABLES</span> 标号可以用在 begin repeat while 或者 loop 语句前，语句标号只能在合法的语句前面使用。可以跳出循环，使运行指令达到复合语句的最后一步。 相当于 java 中的 break;</p>
+<p><span style="color:red">ITERATE</span> 标号通过引用复合语句的标号,来从新开始复合语句。相当于 java 中的 continus;</p>
+</li>
+</ul>
+<h2>存储过程的参数</h2>
+<p>MySQL存储过程的参数用在存储过程的定义，共有三种参数类型,IN,OUT,INOUT,形式如：</p>
+<pre><code>CREATE PROCEDURE 存储过程名([[IN |OUT |INOUT ] 参数名 数据类形...])
+</code></pre>
+<ul>
+<li>IN 输入参数：表示调用者向过程传入值（传入值可以是字面量或变量）</li>
+<li>OUT 输出参数：表示过程向调用者传出值(可以返回多个值)（传出值只能是变量）</li>
+<li>INOUT 输入输出参数：既表示调用者向过程传入值，又表示过程向调用者传出值（值只能是变量）</li>
+</ul>
+<h2>声明语句结束符</h2>
+<p>可以自定义语句结束符:</p>
+<pre><code>`````
+DELIMITER $$
+或
+DELIMITER //
+`````
+</code></pre>
+<p>默认情况下，存储过程和默认数据库相关联，如果想指定存储过程创建在某个特定的数据库下，那么在过程名前面加数据库名做前缀。 在定义过程时，使用 DELIMITER $$ 命令将语句的结束符号从分号 ; 临时改为两个 $$，使得过程体中使用的分号被直接传递到服务器，而不会被客户端（如mysql）解释。</p>
+<h2>注释</h2>
+<p>MySQL 存储过程可使用两种风格的注释</p>
+<ol>
+<li>两个横杆--,该风格一般用于单行注释。</li>
+<li>C语言风格, 一般用于多行注释。</li>
+</ol>
+<h1>存储过程的创建，查询，调用，删除，修改</h1>
+<h2>创建</h2>
+<pre><code>`````
+CREATE
+    [DEFINER = { user | CURRENT_USER }]
+PROCEDURE sp_name ([proc_parameter[,...]])
+    [characteristic ...] routine_body
+
+proc_parameter:
+    [ IN | OUT | INOUT ] param_name type
+
+characteristic:
+    COMMENT 'string'
+| LANGUAGE SQL
+| [NOT] DETERMINISTIC
+| { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
+| SQL SECURITY { DEFINER | INVOKER }
+
+routine_body:
+　　Valid SQL routine statement
+
+[begin_label:] BEGIN //存储过程开始符号
+　　[statement_list]
+　　　　……
+END [end_label] //存储过程结束符号
+`````
+</code></pre>
+<h2>调用</h2>
+<pre><code>用call和你过程名以及一个括号，括号里面根据需要，加入参数，参数包括输入参数、输出参数、输入输出参数。具体的调用方法可以参看上面的例子。
+`````
+create procedure demo_in_parameter(IN p_in int) 
+`````  
+</code></pre>
+<h2>删除</h2>
+<pre><code>`````
+drop procedure
+`````
+</code></pre>
+<h2>修改</h2>
+<pre><code>`````
+alter procedure
+`````
+</code></pre>
+<h2>查询</h2>
+<p>查看某个数据库下面的存储过程</p>
+<pre><code>`````
+select name from mysql.proc where db='数据库名';
+
+//或者
+
+select routine_name from information_schema.routines where routine_schema='数据库名';
+
+//或者
+
+show procedure status where db='数据库名';
+`````
+</code></pre>
+<p>查看存储过程的详细</p>
+<pre><code>`````
+show create procedure 数据库.存储过程名;
+`````
+</code></pre>
+<h1>参考</h1>
+<p><a href="https://www.runoob.com/w3cnote/mysql-stored-procedure.html">MySQL 存储过程</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

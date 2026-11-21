@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android drawable 标签 | www.faddenyin.com</title>
+    <meta name="description" content="Android drawable 标签" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android drawable 标签</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h1>selector</h1>
+<pre><code>设置不同状态下不同的drawable
+</code></pre>
+<h1><a href="https://www.jianshu.com/p/9e6d03ab7ac9">layer-list</a></h1>
+<pre><code>android中的layer-list就是用来多个图层堆叠显示的。
+</code></pre>
+<h1>level-list</h1>
+<pre><code>Android 布局中imageview的src不仅可以设置一张图片或者一个颜色，还可以设置一个level-list（和前面文章说的那个selector有某种程度上很相似），直接上一个代码把：
+</code></pre>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;level-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;item android:drawable=&quot;@mipmap/a&quot; android:maxLevel=&quot;1&quot; android:minLevel=&quot;1&quot; /&gt;
+    &lt;item android:drawable=&quot;@mipmap/b&quot; android:maxLevel=&quot;2&quot; android:minLevel=&quot;2&quot; /&gt;
+    &lt;item android:drawable=&quot;@mipmap/c&quot; android:maxLevel=&quot;3&quot; android:minLevel=&quot;3&quot; /&gt;
+&lt;/level-list&gt;
+
+</code></pre>
+<h1>item</h1>
+<pre><code>layer-list, level-list的子标签
+</code></pre>
+<h1>color</h1>
+<pre><code>&lt;color android:color=&quot;#ff00ff00&quot;/&gt;
+</code></pre>
+<h1><a href="https://www.cnblogs.com/MianActivity/p/5867776.html">shape</a></h1>
+<pre><code>用于定义一些形状的样式，经常用于在Android开发中控制控件的背景
+</code></pre>
+<h1><a href="https://blog.csdn.net/wenwen091100304/article/details/53428249">rotate</a>, <a href="https://blog.csdn.net/wenwen091100304/article/details/53428249">scale</a>, <a href="https://blog.csdn.net/classmate_l/article/details/83541631">Aplha</a>, transition</h1>
+<pre><code>动画标签
+</code></pre>
+<h1><a href="https://www.jianshu.com/p/c7af54a361a2">adaptive-icon, maskable-icon</a></h1>
+<pre><code>自适应图标主要用于在Launcher上可以根据不同的配置显示不同形状的图标，可以显示圆形方形等形状。（Android O）
+</code></pre>
+<h1>animated-rotate</h1>
+<pre><code>简单的图片旋转动画
+</code></pre>
+<h1><a href="https://blog.csdn.net/wangsen927/article/details/94781945">animated-selector</a></h1>
+<pre><code>animated-selector状态改变的动画效果
+</code></pre>
+<h1><a href="https://blog.csdn.net/u011106915/article/details/77502856">animated-vector</a></h1>
+<pre><code>Android5.0版本增加的SVG动画animated-vector,使用时sdk版本大于等于21 
+</code></pre>
+<h1>animation-list</h1>
+<pre><code>逐帧动画
+</code></pre>
+<h1>bitmap</h1>
+<pre><code>XML Bitmap是定义在XML文件当中，指向一个位图文件的资源。这样就为原生的位图文件起了一个别名。
+</code></pre>
+<h1>clip</h1>
+<pre><code>获取canvas对象，可以在View的onDraw方法中获取或用SurfaceView用getHolder.lockCanvas()获取
+</code></pre>
+<h1><a href="https://blog.csdn.net/qq_40963076/article/details/99698178">inset</a></h1>
+<pre><code>这个标签的作用主要就是为了增加图片边距
+</code></pre>
+<h1>nine-patch</h1>
+<pre><code>android:src 必填项，必须指定点九类型的图片 xxx.9.png
+其他属性与bitmap完全一样，不复述了。
+</code></pre>
+<h1>ripple</h1>
+<pre><code>当它被设置为一个控件的background属性时，控件在按下时，即会显示水波效果
+</code></pre>
+<h1>vector</h1>
+<pre><code>SVG是一种矢量图格式，是Scalable Vector Graphics三个单词的首字母缩写。在xml文件中的标签是&lt;vector&gt;，画出的图形可以像一般的图片资源使用
+</code></pre>
+<h1>参考</h1>
+<p><a href="https://cloud.tencent.com/developer/article/1924262">你都知道么？Android中21种drawable标签大全</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

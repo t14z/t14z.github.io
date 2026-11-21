@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>MySQL 用户管理和权限管理 | www.faddenyin.com</title>
+    <meta name="description" content="MySQL 用户管理和权限管理" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">MySQL 用户管理和权限管理</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>用户管理</h2>
+<h3>创建用户</h3>
+<pre><code>create user &lt;用户名&gt; identified by &lt;密码&gt;;
+
+//例子
+create user &quot;faddenyin&quot;identified by &quot;pass123&quot;;
+</code></pre>
+<h3>删除用户</h3>
+<pre><code>drop user '&lt;用户名&gt;;
+
+//例子
+drop user &quot;faddenyin&quot;@&quot;%&quot;;
+</code></pre>
+<h3>修改密码</h3>
+<pre><code>alter user &lt;用户名&gt; identified by &lt;密码&gt;;
+
+//例子
+alter user &quot;root&quot;@&quot;localhost&quot; identified by &quot;password123&quot;;
+</code></pre>
+<h3>查看授权</h3>
+<pre><code>show grants for &lt;用户名&gt;;
+
+//例子
+show grants for &quot;fadden&quot;;
+</code></pre>
+<h2>权限管理</h2>
+<h3>授权(GRANT)</h3>
+<pre><code>grant &lt;权限&gt;, ... &lt;权限&gt; on &lt;对象类型&gt; &lt;对象名&gt; to &lt;用户&gt;, ... &lt;用户&gt; [WITH GRANT OPTION];
+
+//例子
+grant all on `database`.* to 'faddenyin'@'%';
+
+grant all privileges on table S,P,J to User1, User2
+
+//允许将此权限赋给其他用户
+grant insert on table S to User1 WITH GRANT OPTION;
+
+//每当调整权限后，通常需要执行以下语句刷新权限
+flush privileges;
+</code></pre>
+<table>
+<thead>
+<tr><th>对象</th><th>对象类型</th><th>操作权限</th></tr>
+</thead>
+<tbody>
+<tr><td>属性列</td><td>table</td><td>select, insert, update, delete, all privileges (5种权限综合，MySQL 中同 all)</td></tr>
+<tr><td>视图</td><td>table</td><td>select, insert, update, delete, all privileges (5种权限综合，MySQL 中同 all)</td></tr>
+<tr><td>基本表</td><td>table</td><td>select, insert, update, delete, all privileges (5种权限综合，MySQL 中同 all)</td></tr>
+<tr><td>数据库</td><td>database</td><td>create table 建立表的权限，可由DBA授予普通用户</td></tr>
+</tbody>
+</table>
+<h3>销权(REVOKE)</h3>
+<pre><code>revoke &lt;权限&gt;, ... &lt;权限&gt; on &lt;对象类型&gt; &lt;对象名&gt; from &lt;用户&gt;, ... &lt;用户&gt;；
+
+//例子
+REVOKE ALL PRIVILEGES ON TABLE S,P,J FROM User1, User2;
+
+REVOKE SELECT ON TABLE S FROM PUBLIC;
+
+</code></pre>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

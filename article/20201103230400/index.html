@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android Touch 移动阈值TouchSlop | www.faddenyin.com</title>
+    <meta name="description" content="Android Touch 移动阈值TouchSlop" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android Touch 移动阈值TouchSlop</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h1>简介</h1>
+<p>TouchSlop是一个系统常量，用于表示系统能够识别的被认为是滑动的最小距离，也就是说当在屏幕上滑动的距离小于这个值时，系统不认为这是滑动操作。这个值和设备有关，手机生产商可以自行设置该值。通过该值，可以过滤掉一些滑动距离太小的操作等，从而提高用户体验。该值保存在文件frameworks/base/core/res/res/values/config.xml中，如下所示：</p>
+<pre><code>&lt;!-- 
+Base &quot;touch slop&quot; value used by ViewConfiguration as a
+movement threshold where scrolling should begin. 
+默认情况下，该值一般都是8dp。 
+--&gt;
+&lt;dimen name=&quot;config_viewConfigurationTouchSlop&quot;&gt;8dp&lt;/dimen&gt;
+</code></pre>
+<h1>获取</h1>
+<pre><code>mTouchSlop = res.getDimensionPixelSize(com.android.internal.R.dimen.config_viewConfigurationTouchSlop);
+</code></pre>
+<h1>参考</h1>
+<p><a href="https://www.cnblogs.com/andy-songwei/p/11193433.html">【朝花夕拾】Android自定义View篇之（十）移动阈值TouchSlop及滑动追踪VelocityTracker</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

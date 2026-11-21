@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>J2ee JSP 页面中引入文件 | www.faddenyin.com</title>
+    <meta name="description" content="J2ee JSP 页面中引入文件" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">J2ee JSP 页面中引入文件</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>静态包含</h2>
+<pre><code>&lt;%@ include file=&quot;inlayingJsp.jsp&quot; %&gt;
+</code></pre>
+<h2>动态包含</h2>
+<pre><code>&lt;jsp:include page=&quot;inlayingJsp.jsp&quot; flush=&quot;true&quot;/&gt;
+</code></pre>
+<h2>jstl import</h2>
+<p>&lt;c:import&gt;标签提供了所有<a href="jsp:include">jsp:include</a>行为标签所具有的功能，同时也允许包含绝对URL。</p>
+<pre><code>&lt;c:import url=&quot;inlayingJsp.jsp&quot;&gt;&lt;/c:import&gt; 
+</code></pre>
+<p>References:</p>
+<p><a href="https://baijiahao.baidu.com/s?id=1590373998823758796&amp;wfr=spider&amp;for=pc">JSP中include的动态引入和静态引入</a></p>
+<p><a href="https://blog.csdn.net/fn_2015/article/details/70311495">一个jsp页面引入另一个jsp页面的三种方式 及静态引入和动态引入的区别</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

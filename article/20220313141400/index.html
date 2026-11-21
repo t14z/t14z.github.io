@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>shell字符串操作 | www.faddenyin.com</title>
+    <meta name="description" content="shell字符串操作" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">shell字符串操作</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h1>获取字符串长度</h1>
+<pre><code>echo ${#str}
+</code></pre>
+<h1>字符串截取</h1>
+<h2>从左边截取</h2>
+<pre><code>${str:position:length} //从字符串 str 的 position 位置截取 length 个字符串
+</code></pre>
+<h2>从右边截取</h2>
+<pre><code>${str: -length} //截取字符串 str 的后 length 个位置
+</code></pre>
+<h1>匹配删除</h1>
+<p>PS:实际使用时删除前后缀</p>
+<h2>从左匹配删除 # 和 ##</h2>
+<pre><code>${str#mact_string} //从 string 左边开始匹配，删除匹配到的字符，尽可能少删除字符
+
+${str##mact_string} //从 string 左边开始匹配，删除匹配到的字符，尽可能多删除字符
+
+//例子:
+
+str=http://www.aaa.com/123.htm
+
+echo ${str#*//} //* 做通配符理解
+/**
+
+*// 表示从左边开始删除第一个 // 号及左边的所有字符
+即删除 http://
+
+结果是: www.aaa.com/123.htm
+
+**/
+</code></pre>
+<h2>从右匹配删除 % 和 %%</h2>
+<pre><code>${str%mact_string} 
+
+${str%%mact_string} 
+</code></pre>
+<h1>匹配替换</h1>
+<h2>普通替换</h2>
+<pre><code>${str/match_string/replace_string} //将 str 中第一个 match_string 替换成 replace_string
+
+${str//match_string/replace_string} //将 str 中的 match_string 全部替换成 replace_string
+</code></pre>
+<h2>前后缀替换</h2>
+<pre><code>${str/#match_string/replace_string} //将 str 中第一个 match_string 替换成 replace_string
+
+${str/%match_string/replace_string} //将 str 中最后一个 match_string 替换成 replace_string
+</code></pre>
+<h2>正则匹配</h2>
+<p>match_string可以是一个正则表达式</p>
+<h1>是否包含字符串</h1>
+<p>result=$(echo $s1 | grep &quot;${s2}&quot;)</p>
+<h1>Reference</h1>
+<p><a href="https://cloud.tencent.com/developer/article/1530111">shell 字符串操作 ${} 的截取，删除，和 替换</a></p>
+<p><a href="https://www.cnblogs.com/zwgblog/p/6031256.html">shell脚本字符串截取的8种方</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

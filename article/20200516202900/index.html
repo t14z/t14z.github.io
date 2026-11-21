@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Spring 面向切面编程 | www.faddenyin.com</title>
+    <meta name="description" content="Spring 面向切面编程" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Spring 面向切面编程</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>什么是面向切面编程</h2>
+<p>传统编程模式如下图所示</p>
+<img src="image/2.png">
+<p>横向切面编程模式如下图所示</p>
+<img src="image/1.png">
+<p>结论：如图所示，service 在某些情况下需要登陆才能执行下去，此时以<span style="color:red">面向切面编程</span>作为的指导思想，就可以在service前插进login流程。</p>
+<h2>spring 实现 面向切面编程</h2>
+<pre><code>package com.example.common;
+
+public class Login implements MethodBeforeAdvice {
+    @Override
+    void before(Method method, Object[] args, Object target) throws Throwable{
+        if(!isLogin){
+            throw new LoginException(&quot;no login&quot;);
+        }
+    }
+}
+
+</code></pre>
+<pre><code>package com.example.service;
+
+public interface BaseService {
+    public void action();
+}
+
+</code></pre>
+<pre><code>package com.example.service;
+
+public class UserService implements BaseService {
+
+    public void action(){
+        // do something;
+    }
+}
+
+</code></pre>
+<pre><code>package com.example.controller;
+
+public class UserController {
+
+    public void showList(){
+
+        ApplicationContext context = new ClassPathXmlApplicationContext(&quot;beans.xml&quot;);
+        UserService service = context.getBean(&quot;userService&quot;);
+        service.action();
+    }
+}
+</code></pre>
+<pre><code>beans.xml文件
+
+&lt;beans&gt;
+    &lt;bean name=&quot;userService&quot; class=&quot;com.example.service.UserService&quot; /&gt;
+    &lt;bean name=&quot;login&quot; class=&quot;com.example.common.Login&quot; /&gt;
+    &lt;aop:config&gt;
+        &lt;aop:pointcut 
+            id=&quot;loginCheck&quot; 
+            expression=&quot;execution(* com.example.service.BaseService.add())&quot; /&gt;
+        &lt;aop:advice
+            advice-ref=&quot;login&quot; pointcut-ref=&quot;loginCheck&quot; /&gt;
+    &lt;/aop:config&gt;
+&lt;/beans&gt;
+</code></pre>
+<p>以上是在执行 Service.action <strong>之前</strong>添加登陆检查。如果需要在 Service.action <strong>之后</strong>执行，则实现 AfterReturningAdvice 接口。</p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

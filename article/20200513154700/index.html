@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Spring Boot 初体验 | www.faddenyin.com</title>
+    <meta name="description" content="Spring Boot 初体验" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Spring Boot 初体验</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <p>参考:<a href="https://zhuanlan.zhihu.com/p/47908153">Java视频教程-SpringBoot教程免费分享</a></p>
+<h2>新建项目</h2>
+<img src="image/00.png"/>
+<img src="image/01.png"/>
+<img src="image/02.png"/>
+<img src="image/03.png"/>
+<img src="image/04.png"/>
+<h2>新建 Controller</h2>
+<pre><code>@Controller
+public class AppController {
+    @RequestMapping(&quot;/index&quot;)
+    @ResponseBody
+    public String hello() {
+        return &quot;hello world&quot;;
+    }
+}
+</code></pre>
+<h2>运行 Application 的 main 方法</h2>
+<p><strong>运行结果</strong></p>
+<img src="image/05.png"/>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

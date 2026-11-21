@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Redis 简单使用 | www.faddenyin.com</title>
+    <meta name="description" content="Redis 简单使用" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Redis 简单使用</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>配置远程密码登录</h2>
+<pre><code>vi /usr/local/redis/etc/redis.conf
+
+注释 #bind 127.0.0.1
+设置 protected-mode no
+设置 requirepass ${password}
+</code></pre>
+<h3>重启</h3>
+<h3>防火墙端口开启</h3>
+<h2>客户端使用</h2>
+<pre><code>./redis-cli
+auth ${password}
+</code></pre>
+<h2>Java简单使用</h2>
+<p>导入 <a href="https://mvnrepository.com/artifact/redis.clients/jedis">jedis.jar</a></p>
+<pre><code>
+import redis.clients.jedis.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+        //连接本地的 Redis 服务
+        String host  = &quot;39.106.114.110&quot;;
+        int port = 6379;
+        Jedis jedis = null;
+        try {
+            jedis = new Jedis(host,port);
+            jedis.auth(&quot;pawword);
+            jedis.select(1);
+            jedis.set(&quot;name&quot;,&quot;kun&quot;);
+            String name = jedis.get(&quot;name&quot;);
+            System.out.println(&quot;name = &quot; + name);
+            jedis.flushDB();
+            String name2 = jedis.get(&quot;name&quot;);
+            System.out.println(&quot;name2 = &quot; + name2);
+        }catch (Exception e){
+            e.printStackTrace();
+        }finally {
+            if (null != jedis){
+                try {
+                    jedis.close();
+                }catch (Exception e){
+                    System.out.println(&quot;redis连接关闭失败&quot;);
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+}
+
+</code></pre>
+<h2>教程</h2>
+<p><a href="https://www.runoob.com/redis/redis-tutorial.html">Redis 教程 -- 菜鸟教程</a></p>
+<h2>Reference</h2>
+<p><a href="https://www.cnblogs.com/liusxg/p/5712493.html">redis开启远程访问</a></p>
+<p><a href="https://liuyanzhao.com/8349.html">Linux Redis启用远程连接</a></p>
+<p><a href="https://blog.csdn.net/qq_35981283/article/details/80338221">Java密码连接redis</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

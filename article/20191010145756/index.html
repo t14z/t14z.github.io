@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android 沉浸式导航栏 | www.faddenyin.com</title>
+    <meta name="description" content="Android 沉浸式导航栏" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android 沉浸式导航栏</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>在4.4（19）以上</h2>
+<pre><code>&lt;style name=&quot;Base.Theme.AppCompat.Light&quot;&gt;
+    &lt;item name=&quot;android:windowTranslucentNavigation&quot;&gt;true&lt;/item&gt;
+    &lt;item name=&quot;android:windowTranslucentStatus&quot;&gt;true&lt;/item&gt;
+&lt;/style&gt;
+</code></pre>
+<h2>在5.0（21）以上</h2>
+<pre><code>&lt;style name=&quot;Base.Theme.AppCompat.Light&quot;&gt;
+    &lt;!-- true: status栏会有一层阴影；false: status栏没有阴影--&gt;
+    &lt;item name=&quot;android:windowTranslucentStatus&quot;&gt;false&lt;/item&gt;
+    &lt;!-- 使底部导航栏透明 --&gt;
+    &lt;item name=&quot;android:windowTranslucentNavigation&quot;&gt;true&lt;/item&gt;
+    &lt;!-- 给status栏设置透明颜色 --&gt;
+    &lt;item name=&quot;android:statusBarColor&quot;&gt;@android:color/transparent&lt;/item&gt;
+&lt;/style&gt;
+</code></pre>
+<h2>在6.0（23）以上：</h2>
+<pre><code>&lt;style name=&quot;Base.Theme.AppCompat.Light&quot;&gt;
+    &lt;!-- true: status栏会有一层阴影；false: status栏没有阴影;当该项为true时，则name=&quot;android:windowLightStatusBar&quot;设置无效，永远为白色 --&gt;
+    &lt;item name=&quot;android:windowTranslucentStatus&quot;&gt;false&lt;/item&gt;
+    &lt;!-- 使底部导航栏透明 --&gt;
+    &lt;item name=&quot;android:windowTranslucentNavigation&quot;&gt;true&lt;/item&gt;
+    &lt;!-- 给status栏设置透明颜色 --&gt;
+    &lt;item name=&quot;android:statusBarColor&quot;&gt;@android:color/transparent&lt;/item&gt;
+    &lt;!-- true: status栏的图标和文字为黑色；false: sstatus栏的图标和文字为白色 --&gt;
+    &lt;item name=&quot;android:windowLightStatusBar&quot;&gt;true&lt;/item&gt;
+&lt;/style&gt;
+</code></pre>
+<h1>Reference</h1>
+<p><a href="https://blog.csdn.net/sunshine199221/article/details/61919890">安卓实现沉浸式状态栏（通过theme主题进行设置）</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

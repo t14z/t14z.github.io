@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>WEB前端 gulp 自定义插件 | www.faddenyin.com</title>
+    <meta name="description" content="WEB前端 gulp 自定义插件" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">WEB前端 gulp 自定义插件</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>新建doSomething.js</h2>
+<pre><code>'use strict';
+var through = require('through2'),
+module.exports = function(opt) {
+ 
+    function doSomething(file, encoding, callback) {
+ 
+        if (file.isNull()) {
+            return callback(null, file);
+        }
+ 
+        if (file.isStream()) {
+            return callback(createError(file, 'Streaming not supported'));
+        }
+
+　　　　　//do something
+        file.contents = new Buffer(&quot;this is my stream&quot;);//这里我们只是简单的改变了内容，实际上你可以你的自定义逻辑部分就在这里执行
+ 
+        callback(null, file);
+    }
+ 
+    return through.obj(doSomething);
+};
+
+</code></pre>
+<h2>使用示例</h2>
+<pre><code>var doSomething = require('./doSomething.js');//假设模块存放路径在当前文件夹下
+gulp.src(&quot;./app.js&quot;)
+　　.pipe(uglify())//调用其它插件
+　　.pipe(doSomething())//调用我们刚刚定义的插件
+　　.pipe(gulp.dest('./myStream.js'));//持久化到磁盘
+</code></pre>
+<h2>参考</h2>
+<p><a href="https://www.cnblogs.com/Raoh/p/4169426.html">gulp如何自定义插件</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

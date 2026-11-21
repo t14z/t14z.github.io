@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>MySQL 5.7 的安装(Linux) | www.faddenyin.com</title>
+    <meta name="description" content="MySQL 5.7 的安装(Linux)" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">MySQL 5.7 的安装(Linux)</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h1>下载</h1>
+<pre><code>wget https://cdn.mysql.com//Downloads/MySQL-5.7/mysql-5.7.42-linux-glibc2.12-x86_64.tar.gz
+</code></pre>
+<h1>解压</h1>
+<pre><code>tar -zxvf mysql-5.7.42-linux-glibc2.12-x86_64.tar.gz 
+</code></pre>
+<h1>移动</h1>
+<pre><code>mv mysql-5.7.42-linux-glibc2.12-x86_64 ../program/
+</code></pre>
+<h1>创建data目录</h1>
+<pre><code>cd ../program/mysql-5.7.42-linux-glibc2.12-x86_64/
+mkdir data
+chmod -R 777 data
+</code></pre>
+<h1>创建用户 、组、并将用户加入组</h1>
+<pre><code>groupadd mysql
+useradd -g mysql mysql
+</code></pre>
+<h1>修改配置文件</h1>
+<pre><code>vi /etc/my.cnf
+</code></pre>
+<pre><code>[mysqld]
+port=3306
+user=mysql
+basedir=/yin/program/mysql-5.7.42-linux-glibc2.12-x86_64
+datadir=/yin/program/mysql-5.7.42-linux-glibc2.12-x86_64/data
+socket=/tmp/mysql.sock
+log-error=/yin/program/mysql-5.7.42-linux-glibc2.12-x86_64/data/error.log
+pid-file=/yin/program/mysql-5.7.42-linux-glibc2.12-x86_64/data/mysql.pid
+tmpdir=/tmp
+character_set_server=utf8mb4
+default-storage-engine=INNODB
+init_connect='SET NAMES utf8'
+default_authentication_plugin=mysql_native_password
+default-time_zone='+8:00'#设置时区
+
+[client]
+port=3306
+default-character-set=utf8
+</code></pre>
+<h1>安装并初始化</h1>
+<pre><code>cd /yin/program/mysql-5.7.42-linux-glibc2.12-x86_64/bin
+./mysqld --initialize --user=mysql
+</code></pre>
+<p>如果报错：./mysqld: error while loading shared libraries: libnuma.so.1: cannot open shared object file: No such file or directory
+是因为没有安装依赖 libaio</p>
+<pre><code>yum -y install libaio-devel.x86_64
+yum -y install numactl
+</code></pre>
+<p>查看mysql 密码</p>
+<pre><code>cat /yin/program/mysql-5.7.42-linux-glibc2.12-x86_64/data/error.log
+</code></pre>
+<h1>添加软连接</h1>
+<pre><code>ln -s /yin/program/mysql-5.7.42-linux-glibc2.12-x86_64/support-files/mysql.server /etc/init.d/mysql
+ln -s /yin/program/mysql-5.7.42-linux-glibc2.12-x86_64/bin/mysql /usr/bin/mysql
+</code></pre>
+<h1>启动mysql服务</h1>
+<pre><code>service mysql start
+</code></pre>
+<h1>登录mysql</h1>
+<pre><code>mysql -uroot -p
+</code></pre>
+<h1>修改密码</h1>
+<pre><code>set password=password('root1234');
+flush privileges;
+</code></pre>
+<h1>参考</h1>
+<p><a href="https://blog.csdn.net/m0_64684588/article/details/121636825">mysql-5.7 Linux安装教程</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

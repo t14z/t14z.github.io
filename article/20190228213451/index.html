@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Linux 远程工具 | www.faddenyin.com</title>
+    <meta name="description" content="Linux 远程工具" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Linux 远程工具</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>SSH</h2>
+<pre><code>usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
+           [-b bind_address] [-c cipher_spec] [-D [bind_address:]port]
+           [-E log_file] [-e escape_char] [-F configfile] [-I pkcs11]
+           [-i identity_file] [-J [user@]host[:port]] [-L address]
+           [-l login_name] [-m mac_spec] [-O ctl_cmd] [-o option] [-p port]
+           [-Q query_option] [-R address] [-S ctl_path] [-W host:port]
+           [-w local_tun[:remote_tun]] destination [command]
+</code></pre>
+<h3>登录</h3>
+<pre><code>ssh -i *.pem root@119.29.37.63
+</code></pre>
+<h3>在本地调用远程的 *.sh</h3>
+<pre><code>ssh -l root 192.168.110.34 &quot;/home/tomcat/startup.sh&quot;  
+</code></pre>
+<h3>延长ssh在线时间</h3>
+<pre><code>vim /etc/ssh/sshd_config
+
+修改：
+ClientAliveInterval 0   // 客户端每隔多少秒向服务发送一个心跳数据
+ClientAliveCountMax 3   // 客户端多少秒没有相应，服务器自动断掉连接
+改成：
+ClientAliveInterval 30 
+ClientAliveCountMax 86400
+
+重启sshd服务
+service sshd restart
+</code></pre>
+<h2>scp</h2>
+<pre><code>usage: scp [-346BCpqrv] [-c cipher] [-F ssh_config] [-i identity_file]
+           [-l limit] [-o ssh_option] [-P port] [-S program] source ... target
+</code></pre>
+<h3>上传本地文件到服务器</h3>
+<pre><code>scp /path/filename username@servername:/path/
+</code></pre>
+<h3>从服务器上下载文件</h3>
+<pre><code>scp username@servername:/path/filename /var/www/local_dir（本地目录）
+</code></pre>
+<h3>从服务器下载整个目录</h3>
+<pre><code>scp -r username@servername:/var/www/remote_dir/（远程目录） /var/www/local_dir（本地目录）
+</code></pre>
+<h3>上传目录到服务器</h3>
+<pre><code>scp -r local_dir username@servername:remote_dir
+</code></pre>
+<p>Reference:</p>
+<p><a href="https://www.cnblogs.com/magicc/p/6490566.html">使用SSH命令行传输文件到远程服务器</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

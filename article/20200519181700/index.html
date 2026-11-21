@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>MySQL 数据定义语言DDL | www.faddenyin.com</title>
+    <meta name="description" content="MySQL 数据定义语言DDL" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">MySQL 数据定义语言DDL</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>创建表</h2>
+<pre><code>CREATE TABLE &lt;表名&gt;（
+    &lt;列名&gt; &lt;数据类型&gt; [列级完整性约束条件],
+    [表级完整性约束条件]
+);
+</code></pre>
+<p><strong>常见列级约束条件</strong></p>
+<ol>
+<li>not null</li>
+<li>null</li>
+<li>default</li>
+<li>unique</li>
+<li>check</li>
+</ol>
+<p><strong>主键</strong>
+primary key</p>
+<p><strong>外键</strong>
+foreign key</p>
+<pre><code>foreign key(列名) references 表名(列名)
+</code></pre>
+<p><strong>自增长</strong>
+auto_increament</p>
+<h2>修改表和删除表</h2>
+<ol>
+<li>
+<p>添加列</p>
+<pre><code>ALTER TABLE &lt;表名&gt; ADD &lt;新列名&gt; &lt;数据类型&gt; [完整性约束条件];
+</code></pre>
+</li>
+<li>
+<p>删除列</p>
+<pre><code>ALTER TABLE &lt;表名&gt; DROP &lt;完整性约束名&gt;;
+</code></pre>
+</li>
+<li>
+<p>修改列属性</p>
+<pre><code>ALTER TABLE &lt;表名&gt; MODIFY &lt;列名&gt; &lt;数据类型&gt; [完整性约束条件];
+</code></pre>
+</li>
+<li>
+<p>修改列名</p>
+<pre><code>ALTER TABLE &lt;表名&gt; CHANGE &lt;列名&gt; &lt;新列名&gt; &lt;数据类型&gt; [完整性约束条件]; --- MySQL
+exec sp_rename '&lt;表名&gt;.&lt;列名&gt;‘,’&lt;表名&gt;.&lt;新列名&gt;' --- sql server
+ALTER TABLE &lt;表名&gt; RENAME COLUMN &lt;列名&gt; TO &lt;新列名&gt; --- oracle
+</code></pre>
+</li>
+<li>
+<p>删除表</p>
+<pre><code>DROP TABLE &lt;表名&gt;
+</code></pre>
+</li>
+</ol>
+<h2>创建和删除索引</h2>
+<ol>
+<li>
+<p>建立索引</p>
+<pre><code>CREATE UNIQUE INDEX &lt;索引名&gt; ON &lt;表名&gt; (&lt;列名&gt; &lt;次序&gt;, ... &lt;列名&gt;&lt;次序&gt;);
+
+//例子:
+CREATE UNIQUE INDEX J-JNO ON J(Jno);
+CREATE UNIQUE INDEX SPJ-NO ON SPJ(Sno ASC, Pno DESC,JNO ASC)
+</code></pre>
+</li>
+<li>
+<p>删除索引</p>
+<pre><code>DROP INDEX &lt;索引名&gt;
+</code></pre>
+</li>
+</ol>
+<h2>视图的创建和删除</h2>
+<ol>
+<li>
+<p>创建视图</p>
+<pre><code>CREATE VIEW &lt;视图名&gt; AS SELECT &lt;查询子句&gt; WITH CHECK OPTION;
+</code></pre>
+</li>
+<li>
+<p>删除视图</p>
+<pre><code>DROP VIEW &lt;视图名&gt;;
+</code></pre>
+</li>
+</ol>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

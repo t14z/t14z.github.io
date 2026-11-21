@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Git Rebase | www.faddenyin.com</title>
+    <meta name="description" content="Git Rebase" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Git Rebase</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>1.运行rebase命令</h2>
+<pre><code>git rebase -i origin/master
+
+git rebase 187f869c9d54c9297d6b0b1b4ff47d2ec781a55e^ -i origin/master
+
+git rebase -i HEAD~4
+
+这里的  －i ＝ --interactive 
+</code></pre>
+<h2>2.操作</h2>
+<pre><code>pick : git会应用这个补丁，以同样的提交信息（commit message）保存提交。
+
+squash : git会把这个提交和前一个提交合并成为一个新的提交。
+
+    这会再次调用编辑器，你在里面合并这两个提交的提交信息。
+
+edit : 暂时没有，先不写了
+
+丢弃提交 : 如果把一行删除而不是指定'pick'、'squash'和‘edit''中的任何一个，git会从历史中移除该提交。
+</code></pre>
+<h2>3.提交</h2>
+<pre><code>git push origin HEAD:master --force
+</code></pre>
+<h2>4.继续 rebase</h2>
+<pre><code>git rebase --continue
+</code></pre>
+<h2>5.终止</h2>
+<pre><code>git rebase -i --abort    
+</code></pre>
+<br/>
+<h2>Reference:</h2>
+<p><a href="https://stackoverflow.com/questions/30471557/git-push-master-fatal-you-are-not-currently-on-a-branch">Git push master fatal: You are not currently on a branch</a></p>
+<p><a href="https://blog.csdn.net/wangbole/article/details/8552808">在git 中修改之前的提交内容</a></p>
+<p><a href="https://blog.csdn.net/hudashi/article/details/7664651">git rebase简介(高级篇)</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

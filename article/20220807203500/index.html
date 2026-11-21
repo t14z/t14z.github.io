@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android 定向广播 | www.faddenyin.com</title>
+    <meta name="description" content="Android 定向广播" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android 定向广播</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h1>指定某一个应用允许接收</h1>
+<p>intent 指定包名Intent.setPackage设置广播仅对相同包名的有效</p>
+<pre><code>Intent intent = new Intent();             
+intent.setPackage(&quot;应用包名&quot;);
+intent.setAction(&quot;消息action&quot;);            
+sendBroadcast(intent);
+</code></pre>
+<h1>指定某一个receiver允许接收</h1>
+<pre><code>Intent intent = new Intent();
+intent. setComponent(newComponentName(&quot;包名&quot;, &quot;Receiver类名&quot;));
+intent.setAction(&quot;消息action&quot;);
+sendBroadcast(intent);
+</code></pre>
+<h1>指定多个应用有权接收(指定权限)</h1>
+<h2>sender app</h2>
+<pre><code>//AndroidManifest.xml
+&lt;permission android:description=&quot;@string/XXX&quot; 
+	android:label=&quot;XXXX&quot; 
+	android:name=&quot;com.test.permission&quot; 
+	android:protectionLevel=&quot;signature&quot; /&gt;//如果发送和接收都在同一应用内，需要去掉。
+</code></pre>
+<pre><code>sendBroadcast(&quot;com.android.XXX_ACTION&quot;,&quot;com.test.permission&quot;);
+</code></pre>
+<h2>receiver app</h2>
+<pre><code>//AndroidManifest.xml
+&lt;uses-permission android:name=&quot;com.test.permission&quot; /&gt;
+</code></pre>
+<p>静态注册</p>
+<pre><code>&lt;receiver android:name=&quot;.XXXReceiver&quot; android:permission=&quot;com.test.permission&quot;&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name=&quot;com.android.XXX_ACTION&quot; /&gt;
+    &lt;/intent-filter&gt;
+&lt;/receiver&gt;
+</code></pre>
+<p>动态注册</p>
+<pre><code>registerReceiver(receiver, &quot;com.test.permission&quot;, null);
+</code></pre>
+<p>如果在AndroidManifest中声明了权限，在使用registerReceiver方法时，可以不传入权限名称。</p>
+<h1>ssp匹配</h1>
+<p>接收或发送定向广播需要用到android:ssp属性用于匹配URI，ssp代码“scheme-specific part”，意思是代表的东西都在scheme之后出现，如URI是“<a href="http://example.com.a”，可以分成scheme部分">http://example.com.a”，可以分成scheme部分</a>&quot;http&quot;和ssp部分&quot;//example.com.a&quot;。这里需要特别注意例子中的ssp部分是包含&quot;//&quot;的。</p>
+<ol>
+<li>android:ssp全匹配</li>
+<li>android:sspPrefix前缀匹配</li>
+<li>android:sspPattern模式匹配</li>
+</ol>
+<h2>sender app</h2>
+<pre><code>Intent intent = new Intent();
+intent.setAction(RECEIVE_MSG_ACTION);
+Uri data = Uri.parse(&quot;msg://com.example.ssp1&quot;);
+intent.setData(data);
+sendBroadcast(intent);
+</code></pre>
+<pre><code>Intent intent = new Intent(RECEIVE_MSG_ACTION, Uri.parse(&quot;msg:com.example.ssp2&quot;));
+sendBroadcast(intent);
+</code></pre>
+<h2>receiver app</h2>
+<pre><code>&lt;receiver android:name=&quot;com.example.sspreceiver.PackageAddReceiver&quot;&gt;
+    &lt;intent-filter &gt;
+        &lt;action android:name=&quot;android.intent.action.PACKAGE_ADDED&quot;/&gt;
+        &lt;data android:scheme=&quot;package&quot;
+            android:ssp=&quot;com.tencent.mm&quot;/&gt;
+    &lt;/intent-filter&gt;
+&lt;/receiver&gt;
+</code></pre>
+<pre><code>IntentFilter filter = new IntentFilter();
+filter.addAction(Intent.ACTION_PACKAGE_ADDED);
+filter.addDataScheme(&quot;package&quot;);
+filter.addDataSchemeSpecificPart(&quot;com.tencent.mm&quot;, PatternMatcher.PATTERN_LITERAL);
+</code></pre>
+<h1>参考</h1>
+<p><a href="https://blog.csdn.net/zhangyongfeiyong/article/details/51853521">Android之定向广播</a></p>
+<p><a href="https://blog.csdn.net/qiebobobo/article/details/46915177">定向广播的几种方式</a></p>
+<p><a href="https://blog.csdn.net/weixin_34122604/article/details/92349568">android广播指定权限</a></p>
+<p><a href="https://blog.csdn.net/qq_39326574/article/details/96310112">解决安卓Android 8.0以上的静态广播无法注册</a></p>
+<p><a href="https://blog.csdn.net/wangwei890702/article/details/99644607">Background execution not allowed 广播无法接收问题的解决方法</a></p>
+<p><a href="https://blog.csdn.net/love_xsq/article/details/50392093">Calling a method in the system process without a qualified user: android解决方案</a></p>
+<p><a href="https://www.cnblogs.com/scarecrow-blog/p/6080884.html">Android无法收到指定广播的问题总结</a></p>
+<p><a href="https://www.cnblogs.com/endv/p/11695262.html">Android 8.0的平台上，应用不能对大部分的广播进行静态注册</a></p>
+<p><a href="https://blog.csdn.net/wkathy/article/details/103380081">Android 9.0静态广播收不到</a></p>
+<p><a href="https://www.jianshu.com/p/8dda5df736c7">Android 8.0以上无法收到静态广播消息</a></p>
+<p><a href="https://www.jianshu.com/p/5283ebc225d5?utm_source=oschina-app">在Android8.0上突破隐式广播的限制</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

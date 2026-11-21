@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android 运行时权限申请 | www.faddenyin.com</title>
+    <meta name="description" content="Android 运行时权限申请" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android 运行时权限申请</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <p>Android6.0之后，权限分为install时的权限跟运行时权限</p>
+<p>Permission request at install-time or runtime.</p>
+<h2>Situation analysis</h2>
+<pre><code>if(targetSdkVersion &lt; 23 &amp;&amp; deviceVersion &lt; 23){
+    request at install-time
+} else if(targetSdkVersion &lt; 23 &amp;&amp; deviceVersion &gt;= 23){
+    request on install-time.
+} else if(targetSdkVersion &gt;= 23 &amp;&amp; deviceVersion &lt; 23){
+    request on install-time.
+} else if(targetSdkVersion &gt;= 23 &amp;&amp; deviceVersion &gt; 23){
+    request on install-time and runtime.
+}
+</code></pre>
+<h2>How to request at runtime</h2>
+<pre><code class="language-java">int permissionCheck = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE);
+
+if (permissionCheck != PackageManager.PERMISSION_GRANTED) {
+    ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.READ_PHONE_STATE}, REQUEST_READ_PHONE_STATE);
+} else {
+    //TODO 
+}
+</code></pre>
+<p>Override Activity.onRequestPermissionsResult</p>
+<pre><code class="language-java">@Override
+public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+    switch (requestCode) {
+        case REQUEST_READ_PHONE_STATE:
+            if ((grantResults.length &gt; 0) &amp;&amp; (grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
+                //TODO
+            }
+            break;
+
+        default:
+            break;
+    }
+}
+</code></pre>
+<h4>Thinking: maybe we can create dialog by ourselves</h4>
+<h2>Reference：</h2>
+<p><a href="https://juejin.im/post/59e01ece51882578c6736db7">Android权限检查API checkSelfPermission失效问题</a></p>
+<p><a href="https://blog.csdn.net/fenggering/article/details/53432401">Android M动态申请获取权限android.permission.READ_PHONE_STATE</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android 横竖屏处理 | www.faddenyin.com</title>
+    <meta name="description" content="Android 横竖屏处理" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android 横竖屏处理</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <p>Reference:<a href="http://www.jcodecraeer.com/a/anzhuokaifa/androidkaifa/2012/1106/516.html">关于onConfigurationChanged以及onConfigurationChanged 未被调用的问题</a></p>
+<p>当 改变屏幕方向、弹出软件盘、隐藏软键盘 时，
+如果设置以下属性，会直接调用onCreate方法中的onConfigurationChanged方法，而不是重新执行onCreate方法。
+如果没有设置以下属性，会重新调用onCreate方法了。</p>
+<pre><code>&lt;activity
+　　android:name=&quot;.MainActivity&quot;
+　　android:configChanges=&quot;orientation|keyboardHidden&quot; /&gt;
+ 
+//当sdk大于13，则以下代码才有效，增加了screenSize
+ 
+&lt;activity
+　　android:name=&quot;.MainActivity&quot;
+　　android:configChanges=&quot;orientation|keyboardHidden|screenSize&quot; /&gt;
+</code></pre>
+<p><strong>getActivity().setRequestedOrientation()用来设置是否启用横竖屏传感器</strong></p>
+<p>有情景如下：</p>
+<p>单Activity＋多Fragment架构中，只容许某个Fragment可做旋转，其余不做旋转，则可用以下代码处理。</p>
+<p>以下代码逻辑写在Fragment中。</p>
+<pre><code>
+@Override
+public void onConfigurationChanged(Configuration newConfig) {
+　　super.onConfigurationChanged(newConfig);
+　　if (newConfig == null) return;
+ 
+　　if (newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+　　　　screenLandscape();
+　　} else if (newConfig.orientation == Configuration.ORIENTATION_PORTRAIT) {
+　　　　screenLortrait();
+　　}
+}
+
+@Override
+public void onResume() {
+　　super.onResume();
+ 
+　　//启用横竖屏传感器,自动切换横竖屏状态
+　　getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR);
+}
+
+@Override
+public void onPause() {
+    super.onPause();
+ 
+    //禁用横竖屏传感器,使应用处于竖屏状态
+    getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_NOSENSOR);
+}
+
+@Override
+public void onHiddenChanged(boolean hidden) {
+　　//根据fragment是否隐藏,设定是否启用横竖屏传感器
+　　//如果fragment显示,则启用横竖屏传感器
+　　//如果fragment隐藏,则关闭横竖屏传感器
+　　getActivity().setRequestedOrientation(//通过程序改变屏幕显示的方向
+　　hidden ? ActivityInfo.SCREEN_ORIENTATION_NOSENSOR : ActivityInfo.SCREEN_ORIENTATION_SENSOR);
+}
+
+</code></pre>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

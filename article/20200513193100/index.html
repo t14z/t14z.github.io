@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Spring Boot 集成 MyBatis | www.faddenyin.com</title>
+    <meta name="description" content="Spring Boot 集成 MyBatis" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Spring Boot 集成 MyBatis</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>在 pom.xml 中添加 dependency</h2>
+<pre><code>&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;mysql&lt;/groupId&gt;
+        &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;
+        &lt;version&gt;8.0.16&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.mybatis.spring.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;mybatis-spring-boot-starter&lt;/artifactId&gt;
+        &lt;version&gt;2.0.1&lt;/version&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
+</code></pre>
+<h2>在 pom.xml 中添加对 xml 文件的引用</h2>
+<pre><code>&lt;build&gt;
+    &lt;resources&gt;
+        &lt;resource&gt;
+            &lt;directory&gt;src/main/java&lt;/directory&gt;
+            &lt;includes&gt;
+                &lt;include&gt;**/*.xml&lt;/include&gt;
+            &lt;/includes&gt;
+        &lt;/resource&gt;
+
+        &lt;resource&gt;
+            &lt;directory&gt;src/main/resources&lt;/directory&gt;
+            &lt;includes&gt;
+                &lt;include&gt;**/*.*&lt;/include&gt;
+            &lt;/includes&gt;
+        &lt;/resource&gt;
+
+        &lt;resource&gt;
+            &lt;directory&gt;src/main/webapp&lt;/directory&gt;
+            &lt;targetPath&gt;META-INF/resources&lt;/targetPath&gt;
+            &lt;includes&gt;
+                &lt;include&gt;**/*.*&lt;/include&gt;
+            &lt;/includes&gt;
+        &lt;/resource&gt;
+    &lt;/resources&gt;
+&lt;/build&gt;
+</code></pre>
+<h2>配置 application.properties</h2>
+<pre><code>spring.datasource.driver=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:mysql://localhost/name
+spring.datasource.username=
+spring.datasource.password=
+</code></pre>
+<h2>新建 mybatis-config.xml</h2>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+&lt;!DOCTYPE configuration PUBLIC &quot;-//mybatis.org//DTD Config 3.0//EN&quot; &quot;http://mybatis.org/dtd/mybatis-3-config.dtd&quot;&gt;
+&lt;configuration&gt;
+    &lt;properties resource=&quot;application.properties&quot; /&gt;
+    &lt;environments default=&quot;development&quot;&gt;
+        &lt;environment id=&quot;development&quot;&gt;
+            &lt;transactionManager type=&quot;JDBC&quot;/&gt;
+            &lt;dataSource type=&quot;POOLED&quot;&gt;
+                &lt;property name=&quot;driver&quot; value=&quot;${spring.datasource.driver}&quot;/&gt;
+                &lt;property name=&quot;url&quot; value=&quot;${spring.datasource.url}&quot;/&gt;
+                &lt;property name=&quot;username&quot; value=&quot;${spring.datasource.username}&quot;/&gt;
+                &lt;property name=&quot;password&quot; value=&quot;${spring.datasource.password}&quot;/&gt;
+                &lt;!-- https://my.oschina.net/xpbug/blog/324978 --&gt;
+                &lt;property name=&quot;poolPingEnabled&quot; value=&quot;true&quot;/&gt;
+                &lt;property name=&quot;poolPingQuery&quot; value=&quot;select 1&quot;/&gt;
+                &lt;property name=&quot;poolPingConnectionsNotUsedFor&quot; value=&quot;300000&quot;/&gt;
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    &lt;mappers&gt;
+        &lt;mapper class=&quot;com.excample.database.dal.TestDAL&quot;/&gt; 
+    &lt;/mappers&gt;
+&lt;/configuration&gt;
+</code></pre>
+<h2>新建 DAL 类</h2>
+<pre><code>public interface TestDAL {
+
+    @Select(&quot;&quot;)
+    Test get(String id);
+
+    @Update(&quot;&quot;)
+    void update(Test test);
+
+    @Insert(&quot;&quot;)
+    void add(Test test);
+
+    @Delete(&quot;&quot;)
+    void delete(Test test);
+}
+</code></pre>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

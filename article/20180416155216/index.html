@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Git 命令集合 | www.faddenyin.com</title>
+    <meta name="description" content="Git 命令集合" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Git 命令集合</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <p>Server，Local，缓存区</p>
+<h4>恢复到上一个版本</h4>
+<pre><code>git reset –hard HEAD^ 
+git checkout -- &lt;file&gt;
+</code></pre>
+<p><a href="https://blog.csdn.net/zch501157081/article/details/51939854">Reference</a></p>
+<br/>
+<h4>Git pull 强制覆盖本地文件</h4>
+<pre><code>git fetch --all  
+git reset --hard origin/master 
+git pull
+</code></pre>
+<p><a href="https://blog.csdn.net/baple/article/details/49872765">Reference</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>MySQL 8.0 的安装(Linux) | www.faddenyin.com</title>
+    <meta name="description" content="MySQL 8.0 的安装(Linux)" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">MySQL 8.0 的安装(Linux)</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>官网下载安装</h2>
+<h3>1.下载</h3>
+<p>到<a href="https://dev.mysql.com/downloads/mysql/">Oracle Download</a>查看下载地址</p>
+<pre><code>wget https://cdn.mysql.com//Downloads/MySQL-8.0/mysql-8.0.15-linux-glibc2.12-x86_64.tar
+</code></pre>
+<h3>2.解压</h3>
+<pre><code>tar -xvf mysql-8.0.15-linux-glibc2.12-x86_64.tar
+tar -xvf mysql-8.0.15-linux-glibc2.12-x86_64.tar.xz
+</code></pre>
+<h3>3.移动目录</h3>
+<pre><code>mv mysql-8.0.15-linux-glibc2.12-x86_64 /yin/program/mysql-8.0.15-linux-glibc2.12-x86_64
+</code></pre>
+<h3>4.添加用户</h3>
+<pre><code>groupadd mysql //创建 mysql 用户组
+useradd -g mysql mysql //创建 mysql 用户
+</code></pre>
+<h3>5.设置权限</h3>
+<pre><code>chown -R mysql.mysql /yin/program/mysql-8.0.15-linux-glibc2.12-x86_64
+//or
+chown -R mysql .
+chgrp -R mysql .
+</code></pre>
+<h3>6.创建my.cnf</h3>
+<pre><code>vi /etc/my.cnf
+</code></pre>
+<pre><code>[mysqld]
+port=3306
+basedir=/yin/program/mysql-8.0.15-linux-glibc2.12-x86_64
+datadir=/yin/program/mysql-8.0.15-linux-glibc2.12-x86_64/data
+socket=/tmp/mysql.sock
+log-error=/yin/program/mysql-8.0.15-linux-glibc2.12-x86_64/data/error.log
+pid-file=/yin/program/mysql-8.0.15-linux-glibc2.12-x86_64/data/mysql.pid
+user=mysql
+tmpdir=/tmp
+character_set_server=utf8mb4
+default-storage-engine=INNODB
+init_connect='SET NAMES utf8'
+default_authentication_plugin=mysql_native_password
+default-time_zone='+8:00'#设置时区
+
+[client]
+port=3306
+default-character-set=utf8 
+</code></pre>
+<h3>7.初始化数据库</h3>
+<p><strong>这里会生成一个随机密码,注意保留</strong></p>
+<pre><code>cd /yin/program/mysql-8.0.15-linux-glibc2.12-x86_64/bin
+./mysqld --initialize --user=mysql
+</code></pre>
+<p>如果出现错误：</p>
+<pre><code>error while loading shared libraries: libaio.so.1: cannot open shared object file: No such file or directory
+//安装libaio
+yum install libaio
+</code></pre>
+<p>查看mysql 密码</p>
+<pre><code>cat /yin/program/mysql-5.7.42-linux-glibc2.12-x86_64/data/error.log
+</code></pre>
+<h3>8.配置mysql服务</h3>
+<pre><code>cd /yin/program/mysql-8.0.15-linux-glibc2.12-x86_64
+cp -a ./support-files/mysql.server /etc/init.d/mysqld
+
+chmod +x /etc/rc.d/init.d/mysqld    
+chkconfig --add mysqld
+
+//检查服务是否生效  
+chkconfig  --list mysqld
+</code></pre>
+<h3>9.配置全局环境变量</h3>
+<pre><code>vi /etc/profile
+</code></pre>
+<p>在 profile 文件底部添加如下两行配置，保存后退出</p>
+<pre><code>PATH=/yin/program/mysql-8.0.15-linux-glibc2.12-x86_64/lib:$PATH
+export PATH
+</code></pre>
+<p>设置环境变量立即生效</p>
+<pre><code>source /etc/profile
+</code></pre>
+<h3>10.启动MySQL服务</h3>
+<pre><code>service mysql start
+</code></pre>
+<h2>yum命令安装</h2>
+<h3>下载repo源并导入</h3>
+<p>mysql 官网下载 repo。
+<a href="https://dev.mysql.com/downloads/repo/yum/">Repo List</a>, 选择Red Hat</p>
+<pre><code>https://dev.mysql.com/get/mysql80-community-release-el7-3.noarch.rpm
+</code></pre>
+<p>安装 yum repo文件并更新 yum 缓存</p>
+<pre><code>rpm -ivh mysql80-community-release-el7-3.noarch.rpm
+//更新 yum 命令
+yum clean all
+yum makecache
+</code></pre>
+<h3>安装mysql</h3>
+<pre><code>yum install mysql-community-server
+</code></pre>
+<h3>开启mysql 服务</h3>
+<pre><code>systemctl start mysqld.service
+</code></pre>
+<h3>获取初始密码登录mysql</h3>
+<pre><code>cat /var/log/mysqld.log | grep password
+</code></pre>
+<h2>卸载</h2>
+<h3>1. 停止服务</h3>
+<pre><code>service mysqld stop
+</code></pre>
+<h3>2. 查看当前安装mysql情况，查找以前是否装有mysql</h3>
+<pre><code>rpm -qa|grep -i mysql
+----------------------
+mysql-community-client-8.0.13-1.el7.x86_64
+mysql-community-libs-8.0.13-1.el7.x86_64
+mysql-community-common-8.0.13-1.el7.x86_64
+mysql-community-server-8.0.13-1.el7.x86_64
+</code></pre>
+<h3>3. 执行命令删除安装的MySQL</h3>
+<p>逐条删除上一步查询的结果</p>
+<pre><code>rpm -ev mysql-community-client-8.0.13-1.el7.x86_64 --nodeps
+</code></pre>
+<h3>4. 查看之前安装的MySQL的目录并删除</h3>
+<pre><code>find / -name mysql
+
+/var/lib/mysql
+/var/lib/mysql/mysql
+/usr/lib64/mysql
+/usr/share/mysql
+
+rm -rf /var/lib/mysql
+.
+.
+.
+</code></pre>
+<h3>5. 删除my.cnf</h3>
+<pre><code>rm -rf /etc/my.cnf
+</code></pre>
+<h2>备注</h2>
+<p>添加防火墙开放端口</p>
+<h2>Reference</h2>
+<p><a href="https://jingyan.baidu.com/article/4b52d702db8a82fc5c774b92.html">Linux下如何彻底删除(卸载)MySQL?</a></p>
+<p><a href="https://blog.csdn.net/eric_wii/article/details/86300450">Linux下卸载MySQL8.0版本</a></p>
+<p><a href="https://blog.51cto.com/13804472/2134479">如何在Ubuntu Linux上安装 MySQL 8.0.11</a></p>
+<p><a href="https://blog.csdn.net/cacalili/article/details/80805855">Linux安装mysql8</a></p>
+<p><a href="https://www.cnblogs.com/testway/p/9289827.html">MySQL 8.0给数据库添加用户和赋权</a></p>
+<p><a href="https://blog.csdn.net/u010735147/article/details/81744002">MySQL中用户权限、库权限、表权限的控制</a></p>
+<p><a href="https://blog.csdn.net/xgs736214763/article/details/78814072">MySQL时间和本地时间相差13个小时</a></p>
+<p><a href="https://www.cnblogs.com/shiqiangqiang/p/8393662.html">MySQL修改时区的几种方法</a></p>
+<p><a href="https://www.cnblogs.com/SQL888/p/5748824.html">MySQL用户及权限管理 小结</a></p>
+<p><a href="https://help.directadmin.com/item.php?id=368">libaio install</a></p>
+<p><a href="https://www.cnblogs.com/yaowen/p/9486138.html">CentOS7 安装 MySQL8</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

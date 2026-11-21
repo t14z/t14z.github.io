@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android 帧动画 | www.faddenyin.com</title>
+    <meta name="description" content="Android 帧动画" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android 帧动画</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h1>介绍</h1>
+<p>逐帧动画(Frame-by-frame Animations),就是通过一个接一个的加载一系列的Drawble资源来创建动画，实际上就是类似于放电影一样，按顺序播放一系列的图像，以达到动画效果。其中，AnimationDrawable是绘制动画的基础。</p>
+<h1>API</h1>
+<h2>XML相关节点</h2>
+<pre><code>&lt;animation-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:oneshot=&quot;true&quot;&gt;
+
+    &lt;item android:drawable=&quot;@drawable/rocket_thrust1&quot; android:duration=&quot;200&quot; /&gt;
+
+&lt;/animation-list&gt;
+</code></pre>
+<ul>
+<li>animation-list : 根节点，里面有一个或者多个item节点组成</li>
+<li>android:oneshot=&quot;true&quot; : 表示是否只播放一次，true表示只会播放一次，false表示一直循环播放</li>
+<li>item : 声明动画中每帧，其排序即为每帧的播放先后顺序</li>
+<li>android:drawable=&quot;@drawable/XX&quot; : 动画每帧资源</li>
+<li>android:duration=&quot;200&quot; : 每帧持续时间</li>
+</ul>
+<h2>AnimationDrawable</h2>
+<ul>
+<li>isOneShot() : 是否循环播放</li>
+<li>isRunning() : 动画是否在播放</li>
+<li>addFrame(Drawable frame, int duration) : 添加一帧，并设置该帧显示的持续时间</li>
+<li>inflate(Resources r, XmlPullParser parser, AttributeSet attrs, Resources.Theme theme) : 通过xml资源添加动画，并设置相关属性和Stle</li>
+<li>setOneShot(boolean oneShot) : 设置是否循环播放</li>
+<li>setVisible(boolean visible, boolean restart) : 设置是否可见</li>
+<li>start() : 开始动画</li>
+<li>stop() : 暂停动画</li>
+</ul>
+<h1>动画实例</h1>
+<h2>XML实例</h2>
+<ol>
+<li>
+<p>在res/drawable目录下一个文件anim_loading.xml</p>
+<pre><code>&lt;animation-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:oneshot=&quot;false&quot;&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_1&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_2&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_3&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_4&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_5&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_6&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_7&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_8&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_9&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_10&quot;
+        android:duration=&quot;200&quot; /&gt;
+
+    &lt;item
+        android:drawable=&quot;@drawable/ic_11&quot;
+        android:duration=&quot;200&quot; /&gt;
+&lt;/animation-list&gt;
+</code></pre>
+</li>
+<li>
+<p>用ImageView控件作为动画载体来显示动画</p>
+<pre><code>&lt;ImageView
+    android:id=&quot;@+id/iv_frame&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_gravity=&quot;center&quot;
+    android:src=&quot;@drawable/anim_loading&quot;/&gt;
+</code></pre>
+</li>
+<li>
+<p>控制动画开始结束</p>
+<pre><code>private void doXmlStart() {
+    AnimationDrawable animationDrawable = (AnimationDrawable) ivFrame.getDrawable();
+
+    if (animationDrawable != null) {
+        animationDrawable.start();
+    }
+}
+
+private void doXmlStop() {
+    AnimationDrawable animationDrawable = (AnimationDrawable) ivFrame.getDrawable();
+    if (null != animationDrawable &amp;&amp; animationDrawable.isRunning()) {
+        animationDrawable.stop();
+    }
+}
+</code></pre>
+</li>
+</ol>
+<h2>代码控制</h2>
+<pre><code>private void doCodeStart() {
+    mAnimationDrawable = new AnimationDrawable();
+
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_11), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_10), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_9), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_8), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_7), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_6), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_5), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_4), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_3), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_2), 200);
+    mAnimationDrawable.addFrame(getResources().getDrawable(R.drawable.ic_1), 200);
+
+    mAnimationDrawable.setOneShot(false);
+
+    ivFrame.setImageDrawable(mAnimationDrawable);
+    mAnimationDrawable.start();
+}
+
+private void doCodeStop() {
+    if (null != mAnimationDrawable &amp;&amp; mAnimationDrawable.isRunning()) {
+        mAnimationDrawable.stop();
+    }
+}
+</code></pre>
+<h1>结束语</h1>
+<p>Frame Animation（逐帧动画）相对来说比较简单，但是在实际开发中使用的频率还是比较高的。实际开发过程中，如果复杂而且帧数比较多的动画不太建议使用逐帧动画，一方面是因为会造成OOM，另一方面会显得很卡。</p>
+<h1>参考</h1>
+<p><a href="https://blog.csdn.net/IO_Field/article/details/52984329">Android 动画之帧动画</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

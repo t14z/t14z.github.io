@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>MySQL 备份与还原 | www.faddenyin.com</title>
+    <meta name="description" content="MySQL 备份与还原" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">MySQL 备份与还原</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>备份</h2>
+<pre><code>// 备份整个数据库
+mysqldump -u root -h host -p dbname &gt; backdb.sql
+
+//备份数据库中的某个表
+mysqldump -u root -h host -p dbname tbname1, tbname2 &gt; backdb.sql
+
+//备份多个数据库
+mysqldump -u root -h host -p --databases dbname1, dbname2 &gt; backdb.sql
+
+//备份系统中所有数据库
+mysqldump -u root -h host -p --all-databases &gt; backdb.sql
+</code></pre>
+<h2>还原</h2>
+<pre><code>mysql -u &lt;用户名&gt; -p &lt;数据库名&gt; &lt; &lt;备份文件名&gt;
+
+//例子:
+mysql -u root -p dbname &lt; backdb.sql
+</code></pre>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

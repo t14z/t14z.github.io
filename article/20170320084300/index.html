@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android Dialog 全屏设置 | www.faddenyin.com</title>
+    <meta name="description" content="Android Dialog 全屏设置" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android Dialog 全屏设置</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <p>在Style中设置window的属性android:windowIsFloating</p>
+<pre><code>&lt;style name=&quot;DialogStyle&quot; parent=&quot;android:Theme.Holo.Dialog&quot;&gt;
+     &lt;item name=&quot;android:windowIsFloating&quot;&gt;false&lt;/item&gt;//浮层，set false就可以全屏了
+     &lt;item name=&quot;android:windowNoTitle&quot;&gt;true&lt;/item&gt;
+     &lt;item name=&quot;android:windowBackground&quot;&gt;@android:color/transparent&lt;/item&gt;
+&lt;/style&gt;
+</code></pre>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

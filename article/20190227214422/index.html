@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Tomcat 的安装配置使用(Linux) | www.faddenyin.com</title>
+    <meta name="description" content="Tomcat 的安装配置使用(Linux)" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Tomcat 的安装配置使用(Linux)</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>下载启动</h2>
+<p>References: <a href="https://blog.csdn.net/zhuying_linux/article/details/6583096">Linux下Tomcat的安装配置</a>, <a href="http://tomcat.apache.org/">Tomcat官网</a></p>
+<p>默认已经安装jdk</p>
+<pre><code>1. 下载Tomcat
+2. 解压    
+    unzip tomcat.zip
+3. 移动    
+    mv tomcat/ /usr/local/
+4. 编辑 catalina.sh   
+    vi tomcat/bin/catalina.sh 
+    添加内容
+    CATALINA_HOME=/usr/local/tomcat/
+5. 释放权限
+    chmod +x *.sh
+6. 启动tomcat   
+    ./catalina.sh start
+    ./startup.sh
+7. 配置开机启动
+    vi /etc/rc.d/rc.local
+
+    export JAVA_HOME=/feddenyin/jdk_11_0_1
+    /faddenyin/tomcat9/bin/startup.sh
+</code></pre>
+<p><strong>注意配置阿里云，亚马逊云防火墙</strong></p>
+<h2>绑定域名和根域名</h2>
+<p>Reference:<a href="https://blog.csdn.net/kucoll/article/details/50783493">Tomcat绑定域名和根域名</a></p>
+<p>在server.xml中配置</p>
+<pre><code>&lt;Connector port=&quot;80&quot; protocol=&quot;HTTP/1.1&quot;
+    connectionTimeout=&quot;20000&quot;
+    redirectPort=&quot;8443&quot; URIEncoding=&quot;UTF-8&quot; /&gt;
+</code></pre>
+<p>指定域名</p>
+<pre><code>&lt;Host name=&quot;www.yddsj.com&quot;  appBase=&quot;webapps&quot;
+    unpackWARs=&quot;true&quot; autoDeploy=&quot;true&quot;&gt;
+    &lt;!-- 省略的默认配置 ... --&gt;
+
+    &lt;!-- 绑定顶级域名时要配置的，提前放出来 --&gt;
+    &lt;Alias&gt;yddsj.com&lt;/Alias&gt;
+
+    &lt;Context path=&quot;&quot; 
+        docBase=&quot;/appuser/web/yddsj&quot; 
+        allowLinking=&quot;true&quot;&gt;
+    &lt;/Context&gt;
+&lt;/Host&gt;
+</code></pre>
+<h2>HTTPS配置</h2>
+<p>References:<a href="https://blog.csdn.net/gzj0078/article/details/79419007">TOMCAT9.0 阿里云免费 SSL证书签发配置全过程（支持多证书，多虚拟主机）</a></p>
+<h3>证书配置</h3>
+<p>一定不要把所有的Connector标签都写hostName属性，我的建议是留一条，也仅留一条不写hostName，系统会认定这条为default，如果没有这一条，tomcat对应ssl的那个自带的servlet会抛出异常，大致意思是没有找到[<em>default</em>]主机对用的SSLHostConfig，即使你有一条与后面的Host里配置的默认主机一致。</p>
+<pre><code>&lt;Connector port=&quot;443&quot;
+protocol=&quot;org.apache.coyote.http11.Http11Nio2Protocol&quot;
+maxThreads=&quot;150&quot;
+SSLEnabled=&quot;true&quot;&gt;
+    &lt;SSLHostConfig hostName=&quot;moyuge.net.cn&quot; &gt;
+        &lt;Certificate 
+        certificateKeystoreFile=&quot;conf/ssl/*****.pfx&quot;
+        certificateKeystorePassword=&quot;*****&quot;
+        certificateKeystoreType=&quot;PKCS12&quot; /&gt;
+    &lt;/SSLHostConfig&gt;
+    &lt;SSLHostConfig hostName=&quot;neuread.moyuge.net.cn&quot; &gt;
+        &lt;Certificate 
+        certificateKeystoreFile=&quot;conf/ssl/*****.pfx&quot;
+        certificateKeystorePassword=&quot;*****&quot;
+        certificateKeystoreType=&quot;PKCS12&quot; /&gt;
+    &lt;/SSLHostConfig&gt;
+
+    &lt;!--
+        注意：这里是没有配置域名的
+    --&gt;
+    &lt;SSLHostConfig&gt;
+        &lt;Certificate 
+        certificateKeystoreFile=&quot;conf/ssl/*****.pfx&quot;
+        certificateKeystorePassword=&quot;*****&quot;
+        certificateKeystoreType=&quot;PKCS12&quot; /&gt;
+    &lt;/SSLHostConfig&gt;
+&lt;/Connector&gt; 
+</code></pre>
+<h3>Host虚拟主机配置</h3>
+<pre><code>&lt;Engine name=&quot;Catalina&quot; defaultHost=&quot;localhost&quot;&gt;
+    &lt;Realm className=&quot;org.apache.catalina.realm.UserDatabaseRealm&quot; 
+        resourceName=&quot;UserDatabase&quot;/&gt;
+
+    &lt;Host name=&quot;localhost&quot;  
+        appBase=&quot;webapps&quot; unpackWARs=&quot;true&quot; 
+        autoDeploy=&quot;true&quot;&gt;
+        &lt;Context path=&quot;&quot; docBase=&quot;HomePage&quot; /&gt;
+    &lt;/Host&gt;
+    &lt;Host name=&quot;moyuge.net.cn&quot;  
+        appBase=&quot;webapps&quot; unpackWARs=&quot;true&quot; 
+        autoDeploy=&quot;true&quot;&gt;
+        &lt;!--
+        标签中的是别名，也就是比如你配置了www.和was.两条解析（或者更多），
+        但是他们的证书文件，访问文件夹都是一样的，就可以在Host上配置一个
+        --&gt;
+        &lt;Alias&gt;moyuge.net.cn&lt;/Alias&gt;
+        &lt;Alias&gt;www.moyuge.net.cn&lt;/Alias&gt;
+        &lt;Context path=&quot;&quot; docBase=&quot;HomePage&quot; /&gt;
+    &lt;/Host&gt;
+    &lt;Host name=&quot;neuread.moyuge.net.cn&quot;  
+        appBase=&quot;webapps&quot; unpackWARs=&quot;true&quot; 
+        autoDeploy=&quot;true&quot;&gt;
+        &lt;Alias&gt;neuread.moyuge.net.cn&lt;/Alias&gt;
+        &lt;Context path=&quot;&quot; docBase=&quot;NeuRead&quot; /&gt;
+    &lt;/Host&gt;
+&lt;/Engine&gt;
+</code></pre>
+<h2>Http自动跳转Https</h2>
+<p>Reference:<a href="https://blog.csdn.net/zhangxing52077/article/details/72827770">Tomcat的Https设置及Http自动跳转Https</a></p>
+<p>编辑conf/web.xml 在末尾加上</p>
+<pre><code>&lt;security-constraint&gt;
+    &lt;web-resource-collection &gt;
+        &lt;web-resource-name &gt;SSL&lt;/web-resource-name&gt;
+        &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+    &lt;/web-resource-collection&gt;
+    &lt;user-data-constraint&gt;
+    &lt;transport-guarantee&gt;CONFIDENTIAL&lt;/transport-guarantee&gt;
+    &lt;/user-data-constraint&gt;
+&lt;/security-constraint&gt; 
+</code></pre>
+<h2>添加常用jar包</h2>
+<p>添加常用 jar 包到 tomcat/lib 中</p>
+<ol>
+<li>dom4j-2.1.1.jar</li>
+<li>commons-logging-1.2.jar</li>
+<li>mysql-connector-java-8.0.13.jar</li>
+<li>mybatis-3.5.0.jar</li>
+<li>gson-2.8.5.jar</li>
+</ol>
+<h2>实时查看运行日志</h2>
+<p><a href="https://blog.csdn.net/Jay_1989/article/details/52605843">References:linux下实时查看tomcat运行日志</a></p>
+<ol>
+<li>先切换到：tomcat/logs</li>
+<li>tail -f catalina.out</li>
+</ol>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

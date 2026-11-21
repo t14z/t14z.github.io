@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Git 本地账号设置 | www.faddenyin.com</title>
+    <meta name="description" content="Git 本地账号设置" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Git 本地账号设置</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>配置全局的 name 和 email</h2>
+<pre><code>git config --global user.name  &quot;username&quot;  
+git config --global user.email &quot;email&quot;
+</code></pre>
+<h2>配置项目内的 name 和 email</h2>
+<pre><code>git config user.name &quot;username&quot;
+git config user.email &quot;email&quot;
+</code></pre>
+<h2>修改已配置的信息</h2>
+<pre><code>git config --global --replace-all user.name &quot;username&quot;
+git config --global --replace-all user.email &quot;email&quot;
+</code></pre>
+<h2>.gitconfig文件位置</h2>
+<pre><code>全局:   ~/.gitconfig
+项目内: /.git/config
+</code></pre>
+<h2>删除 GitHub 密钥</h2>
+<p>密钥所处位置(mac) : 应用 --&gt; 钥匙串访问 --&gt; github.com</p>
+<h2>在一台设备内使用多个 Github 账户及 SSH</h2>
+<h2>参考</h2>
+<p><a href="https://blog.csdn.et/weixin_41287260/article/details/90111027">Git配置用户名和密码</a>
+<a href="https://www.updateweb.cn/zwfec/item-80.html">mac 下自动记录git密码，如何删除？</a>
+<a href="https://blog.csdn.net/pintu274111451/article/details/79767970">Git 当前项目设置 用户名、邮箱</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

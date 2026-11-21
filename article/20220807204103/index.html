@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android 蓝牙基本操作 | www.faddenyin.com</title>
+    <meta name="description" content="Android 蓝牙基本操作" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android 蓝牙基本操作</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <p>本地蓝牙适配器，是所有蓝牙交互的入口点，表示蓝牙设备自身的一个蓝牙设备适配器，整个系统只有一个蓝牙适配器。通过它可以发现其他蓝牙设备，查询绑定（配对）设备的列表，使用已知的 Mac 地址实例化 BluetoothDevice 以及创建 BluetoothServerSocket 用来侦听来自其他设备的通信。</p>
+<p>使用 Android Bluetooth API 来完成使用蓝牙进行通信的四项主要任务：</p>
+<ol>
+<li>设置蓝牙</li>
+<li>查找局部区域内的配对设备或可用设备</li>
+<li>连接设备</li>
+<li>以及在设备之间传输数据。</li>
+</ol>
+<h1>基本操作</h1>
+<pre><code>BluetoothAdapter mBtAdapter = BluetoothAdapter.getDefaultAdapter();//获取适配器
+
+mBtAdapter.getName();//获取名字
+mBtAdapter.setName(&quot;&quot;);//设置名字
+
+mBtAdapter.enable();//打开蓝牙
+mBtAdapter.disable();//关闭蓝牙
+mBtAdapter.isEnabled();//判断蓝牙是否可用
+
+Set&lt;BluetoothDevice&gt; bondedDevices = mBtAdapter.getBondedDevices();//获取已绑定设备列表
+</code></pre>
+<h1>搜索设备</h1>
+<pre><code>mBtAdapter.startDiscovery();//开始搜索蓝牙设备
+mBtAdapter.cancelDiscovery();//取消搜索蓝牙设备
+
+//搜索设备返回结果
+private BroadcastReceiver mReceiver = new BroadcastReceiver() {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (BluetoothDevice.ACTION_FOUND.equals(action)) {
+            BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+            if (device.getBondState() != BluetoothDevice.BOND_BONDED) {
+                //todo
+            }
+        } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) {
+		} else if (BluetoothAdapter.ACTION_DISCOVERY_STARTED.equals(action)) {
+		}
+    }
+};
+</code></pre>
+<h1>绑定/配对设备</h1>
+<pre><code>device.createBond();//绑定设备
+
+//配对确认广播接收器
+public final class BluetoothPairingRequest extends BroadcastReceiver {
+	public void onReceive(Context context, Intent intent) {
+		//获取pin码
+		int pin = intent.getIntExtra(BluetoothDevice.EXTRA_PAIRING_KEY, BluetoothDevice.ERROR);
+        String pinStr = Integer.toString(pin);
+	
+		boolean allowed = true;
+		boolean always = true;
+		Intent newIntent = new Intent();
+		BluetoothDevice bluetoothDevice = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+		bluetoothDevice.setPairingConfirmation(allowed);
+		String ReturnPackage = intent.getStringExtra(BluetoothDevice.EXTRA_PACKAGE_NAME);
+		String ReturnClass = intent.getStringExtra(BluetoothDevice.EXTRA_CLASS_NAME);
+		if (ReturnPackage != null &amp;&amp; ReturnClass != null) {
+			newIntent.setClassName(ReturnPackage, ReturnClass);
+		}
+		int mRequestType = intent.getIntExtra(
+			BluetoothDevice.EXTRA_ACCESS_REQUEST_TYPE,
+			BluetoothDevice.REQUEST_TYPE_PHONEBOOK_ACCESS);
+		newIntent.putExtra(BluetoothDevice.EXTRA_CONNECTION_ACCESS_RESULT,
+			allowed ? BluetoothDevice.CONNECTION_ACCESS_YES : BluetoothDevice.CONNECTION_ACCESS_NO);
+			newIntent.putExtra(BluetoothDevice.EXTRA_ACCESS_REQUEST_TYPE, mRequestType);
+			newIntent.putExtra(BluetoothDevice.EXTRA_ALWAYS_ALLOWED, always);
+			newIntent.putExtra(BluetoothDevice.EXTRA_DEVICE, bluetoothDevice);
+		context.sendBroadcast(newIntent, android.Manifest.permission.BLUETOOTH_ADMIN);
+	}
+}
+
+//AndroidManifest.xml中的配置
+&lt;receiver android:name=&quot;com.desaysv.bluetooth.PairingRequest&quot;&gt;
+	&lt;intent-filter&gt;
+		&lt;action android:name=&quot;android.bluetooth.device.action.PAIRING_REQUEST&quot; /&gt;
+	&lt;/intent-filter&gt;
+&lt;/receiver&gt;
+
+//绑定状态返回
+private BroadcastReceiver mReceiver = new BroadcastReceiver() {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (BluetoothDevice.ACTION_BOND_STATE_CHANGED.equals(action)) {
+            BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+			switch (device.getBondState()) {
+				case BluetoothDevice.BOND_BONDING://正在配对
+					break;
+				case BluetoothDevice.BOND_BONDED://配对成功
+					break;
+				case BluetoothDevice.BOND_NONE://取消配对/未配对
+					break;
+				default:
+					break;
+			}
+        }
+    }
+};
+</code></pre>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

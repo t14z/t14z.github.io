@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Redis 安装与部署(Linux) | www.faddenyin.com</title>
+    <meta name="description" content="Redis 安装与部署(Linux)" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Redis 安装与部署(Linux)</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>下载与安装</h2>
+<pre><code>[root]# wget http://download.redis.io/releases/redis-5.0.4.tar.gz
+[root]# tar xzf redis-5.0.4.tar.gz
+[root]# cd redis-5.0.4
+[root]# make //编译
+[root]# cd src
+[root]# make install
+</code></pre>
+<h2>创建bin和ect目录</h2>
+<pre><code>[root]# mkdir -p /usr/local/redis/bin
+[root]# mkdir -p /usr/local/redis/etc
+
+[root]# cp /faddenyin/redis-5.0.4/redis.conf /usr/local/redis/etc
+[root]# cd /faddenyin/redis-5.0.4/src
+[root]# cp redis-benchmark redis-check-aof redis-cli redis-server /usr/local/redis/bin
+</code></pre>
+<h2>配置</h2>
+<pre><code>[root]# vi /faddenyin/redis-5.0.4/redis.conf
+</code></pre>
+<p>配置外网可以访问</p>
+<pre><code>bind 127.0.0.1
+protected-mode yes
+//更改为,注意注释127.0.0.1
+#bind 127.0.0.1
+protected-mode no
+
+</code></pre>
+<p>配置密码</p>
+<pre><code>requirepass ${password}
+</code></pre>
+<h2>启动服务</h2>
+<pre><code>[root]# cd /usr/local/redis/bin
+[root]# ./redis-server //启动服务
+</code></pre>
+<p>后台启动redis服务</p>
+<pre><code>[root]# vi /usr/local/redis/etc/redis.conf
+
+daemonize yes
+
+//再次启动redis服务，并指定启动服务配置文件
+[root]# ./redis-server /usr/local/redis/etc/redis.conf
+</code></pre>
+<p>查看端口</p>
+<pre><code>[root]# netstat -tunpl|grep 6379
+</code></pre>
+<h2>关闭服务</h2>
+<pre><code>[root]# redis-cli -h 127.0.0.1 -p 6379 -a ${password} shutdown
+</code></pre>
+<h2>启动客户端</h2>
+<pre><code>[root]# cd /usr/local/redis/bin
+[root]# ./redis-cli
+</code></pre>
+<h2>关闭客户端</h2>
+<pre><code>[root]# ./redis-cli shutdown 
+</code></pre>
+<h2>其他配置</h2>
+<h3>修改profile文件</h3>
+<pre><code>[root]# vi /etc/profile
+export PATH=$PATH:/usr/local/redis/bin
+</code></pre>
+<h3>配置内核参数</h3>
+<p><strong>否则Redis脚本在重启或停止redis时，将会报错，并且不能自动在停止服务前同步数据到磁盘上/etc/sysctl.conf加上</strong></p>
+<pre><code>[root]# vi /etc/sysctl.conf
+vm.overcommit_memory = 1 
+sysctl -p
+</code></pre>
+<h3>配置service</h3>
+<pre><code>[root]# vi /etc/init.d/redis
+</code></pre>
+<p><strong><span style="color:red">Ensure</span> your init.d PIDFILE=/var/run/redis.pid is the same as your redis.conf pidfile
+/var/run/redis.pid and you are done!</strong></p>
+<pre><code>#!/bin/sh
+#
+# redis        Startup script for Redis Server
+#
+# chkconfig: - 80 12
+# description: Redis is an open source, advanced key-value store.
+#
+# processname: redis-server
+# config: /etc/redis.conf
+# pidfile: /var/run/redis.pid
+source /etc/init.d/functions
+BIN=&quot;/usr/local/redis/bin&quot;
+CONFIG=&quot;/usr/local/redis/etc/redis.conf&quot;
+PIDFILE=&quot;/var/run/redis.pid&quot;
+### Read configuration
+[ -r &quot;$SYSCONFIG&quot; ] &amp;&amp; source &quot;$SYSCONFIG&quot;
+RETVAL=0
+prog=&quot;redis-server&quot;
+desc=&quot;Redis Server&quot;
+start() {
+        if [ -e $PIDFILE ];then
+             echo &quot;$desc already running....&quot;
+             exit 1
+        fi
+        echo -n $&quot;Starting $desc: &quot;
+        daemon $BIN/$prog $CONFIG
+        RETVAL=$?
+        echo
+        [ $RETVAL -eq 0 ] &amp;&amp; touch /var/lock/subsys/$prog
+        return $RETVAL
+}
+stop() {
+        echo -n $&quot;Stop $desc: &quot;
+        killproc $prog
+        RETVAL=$?
+        echo
+        [ $RETVAL -eq 0 ] &amp;&amp; rm -f /var/lock/subsys/$prog $PIDFILE
+        return $RETVAL
+}
+restart() {
+        stop
+        start
+}
+case &quot;$1&quot; in
+  start)
+        start
+        ;;
+  stop)
+        stop
+        ;;
+  restart)
+        restart
+        ;;
+  condrestart)
+        [ -e /var/lock/subsys/$prog ] &amp;&amp; restart
+        RETVAL=$?
+        ;;
+  status)
+        status $prog
+        RETVAL=$?
+        ;;
+   *)
+        echo $&quot;Usage: $0 {start|stop|restart|condrestart|status}&quot;
+        RETVAL=1
+esac
+exit $RETVAL
+</code></pre>
+<pre><code>chmod +x /etc/init.d/redis
+service redis start
+service redis stop
+chkconfig --add redis
+</code></pre>
+<h2>Reference</h2>
+<p><a href="https://blog.csdn.net/acs713/article/details/7322082">理解Linux系统/etc/init.d目录和/etc/rc.local脚本</a></p>
+<p><a href="https://www.cnblogs.com/codeblock/p/5207431.html">linux命令sysctl使用</a></p>
+<p><a href="https://www.cnblogs.com/wangchunniu1314/p/6339416.html">Linux下Redis的安装和部署</a></p>
+<p><a href="http://outofmemory.cn/code-snippet/37597/how-to-stop-start-restart-redis-server">如何停止/重启/启动redis服务</a></p>
+<p><a href="https://www.cnblogs.com/zhangqigao/p/9110544.html">redis 设置外网可访问</a></p>
+<p><a href="https://www.cnblogs.com/suanshun/p/7699084.html">Redis 密码设置和查看密码</a></p>
+<p><a href="https://www.cnblogs.com/AlanLee/p/5927700.html">redis 如何执行redis命令</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

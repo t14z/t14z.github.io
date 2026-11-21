@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Spring Boot 配置文件 | www.faddenyin.com</title>
+    <meta name="description" content="Spring Boot 配置文件" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Spring Boot 配置文件</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>简介</h2>
+<p>配置文件在 application.properties 位于 /src/main/resources 中.</p>
+<p>配置文件有2种,分别是 properties 和 yml, 这里主要讲 properties 格式</p>
+<h2>多配置文件</h2>
+<p>在不同的场景使用不同的配置文件,比如开发环境和生产环境部分参数是不同的,可以分别给每个环境创建配置文件,格式如下:</p>
+<p>开发环境: application-dev.properties
+生产环境: application-pro.properties</p>
+<p>具体使用哪个环境,可以在 application.properties 的 spring.profiles.active 中设置
+如设置生产环境</p>
+<pre><code>spring.profiles.active=pro
+</code></pre>
+<h2>读取配置文件</h2>
+<h3>注解 @Value</h3>
+<pre><code>@Controller
+public class AppController {
+    
+    @Value(&quot;database.username&quot;)
+    private String username;
+    
+    @Value(&quot;database.password&quot;)
+    private String password;
+
+    @RequestMapping(&quot;/index&quot;)
+    @ResponseBody
+    public String hello() {
+        return &quot;hello world,&quot;+username;
+    }
+}
+</code></pre>
+<h3>注解 @Component</h3>
+<pre><code>
+@Component
+@ConfigurationProperties(prefix = &quot;database&quot;)
+public class Config {
+
+    private String username;
+
+    private String password;
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+}
+
+
+@Controller
+public class AppController {
+
+    @Autowired
+    private Config config;
+
+    @RequestMapping(&quot;/index&quot;)
+    @ResponseBody
+    public String hello() {
+        return &quot;hello world,&quot; + config.getUsername();
+    }
+}
+
+</code></pre>
+<h3>直接读取</h3>
+<pre><code>public static String getProperty(String filePath) throws IOException {
+    InputStream in = FileUtils.class.getClassLoader().getResourceAsStream(&quot;application.properties&quot;);
+    Properties prop = new Properties();
+    prop.load(in);
+    String value = prop.get(key);
+    return value;
+}
+</code></pre>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

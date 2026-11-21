@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Java 下载安装(Linux) | www.faddenyin.com</title>
+    <meta name="description" content="Java 下载安装(Linux)" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Java 下载安装(Linux)</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <h2>卸载</h2>
+<h3>查看jdk相关路径</h3>
+<pre><code>[root]# whereis java
+[root]# which java （java执行路径）
+[root]# echo $JAVA_HOME
+[root]# echo $PATH
+</code></pre>
+<h3>删除jdk目录</h3>
+<pre><code>[root]# rm -rf jdk
+</code></pre>
+<h2>安装</h2>
+<h3>下载</h3>
+<pre><code>[root]# wget https://download.oracle.com/otn-pub/java/jdk/12.0.1+12/69cfe15208a647278a19ef0990eea691/jdk-12.0.1_linux-x64_bin.tar.gz?AuthParam=1562038808_20126ea158e4211beec4564f7955ec8a
+</code></pre>
+<h3>解压</h3>
+<pre><code>[root]# tar -zxvf jdk_12_0_1.tar.gz
+</code></pre>
+<h3>修改/etc/profile文件中java的配置</h3>
+<pre><code>export JAVA_HOME=/faddenyin/jdk_12_0_1
+export CLASSPATH=.:$JAVA_HOME/jre/lib/rt.jar:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
+export PATH=$PATH:$JAVA_HOME/bin
+</code></pre>
+<p><em>使profile生效</em></p>
+<pre><code>[root]# source /etc/profile
+</code></pre>
+<h2>Reference:</h2>
+<p><a href="https://www.cnblogs.com/zs-notes/p/8535275.html">Linux安装jdk1.8和配置环境变量</a></p>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>

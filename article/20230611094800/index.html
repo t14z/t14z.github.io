@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Begin Jekyll SEO tag v2.5.0 -->
+    <title>Android SoftInputMode 介绍 | www.faddenyin.com</title>
+    <meta name="description" content="Android SoftInputMode 介绍" />
+
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <div class="container-lg px-3 my-5 markdown-body">
+        <h1 id="title">Android SoftInputMode 介绍</h1>
+        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
+            Author:Fadden Yin
+        </div>
+        <p>该系列主要用于表示softInputMode,我们可以通过WindowManager.LayoutParams的softInputMode变量直接进行设置。
+softInputMode只能是一个显示软键盘时的window调整方式bite与一个控制软键盘显示状态的bite的组合。</p>
+<h1>显示软键盘时的window调整方式可以是</h1>
+<ol>
+<li>SOFT_INPUT_ADJUST_NOTHING
+Adjustment option for softInputMode:set to have a window not adjust for a shown input method.
+设置为不针对所显示的输入法调整窗口。</li>
+<li>SOFT_INPUT_ADJUST_PAN
+Adjustment option for softInputMode: set to have a window pan when an input method is shown, so it doesn’t need to deal with resizing but just panned by the framework to ensure the current input focus is visible.
+设置为在显示输入法时平移窗口，因此不需要调整大小，只需通过框架平移即可确保当前输入焦点可见。</li>
+<li>SOFT_INPUT_ADJUST_RESIZE
+Adjustment option for softInputMode: set to allow the window to be resized when an input method is shown, so that its contents are not covered by the input method.
+设置为允许在显示输入法时调整窗口大小，使其内容不被输入法覆盖。</li>
+<li>SOFT_INPUT_ADJUST_UNSPECIFIED
+Adjustment option for softInputMode: nothing specified.
+未指定任何内容。</li>
+</ol>
+<h1>用于描述软键盘显示的规则可以是</h1>
+<ol>
+<li>SOFT_INPUT_STATE_ALWAYS_HIDDEN
+Visibility state for softInputMode:please always hide any soft input area when this window receives focus.
+总是隐藏软键盘。</li>
+<li>SOFT_INPUT_STATE_ALWAYS_VISIBLE
+Visibility state for softInputMode:please always make the soft input area visible when this window receives input focus.
+总是显示软键盘</li>
+<li>SOFT_INPUT_STATE_HIDDEN
+Visibility state for softInputMode:please hide any soft input area when normally appropriate (when the user is navigating forward to your window).
+用户导航（navigate）到你的窗口的时候,隐藏软键盘</li>
+<li>SOFT_INPUT_STATE_VISIBLE
+Visibility state for softInputMode: please show the soft input area when normally appropriate (when the user is navigating forward to your window).
+用户导航（navigate）到你的窗口的时候，显示软键盘</li>
+<li>SOFT_INPUT_STATE_UNSPECIFIED
+Visibility state for softInputMode: no state has been specified.
+没有软键盘显示的约定规</li>
+</ol>
+<h1>使用说明</h1>
+<pre><code>WindowManager.LayoutParams params = new WindowManager.LayoutParams();
+params.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE;
+</code></pre>
+
+        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+            This site is open source.
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
+        </script>
+    <script>anchors.add();</script>
+</body>
+
+</html>
