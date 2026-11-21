@@ -13,7 +13,6 @@ import java.util.Date;
  * 2. client push to server or receive form server
  * 		date id ---> send to client: String , TimeStamp
  * 				  ---> receive from client: String , TimeStamp
- * @author faddenyin
  *
  */
 

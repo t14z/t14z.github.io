@@ -13,7 +13,7 @@ public class C {
         // * get .jar current path
         String path = FileUtils.getSrcPath();
         if (path == null || path.trim().isEmpty()) {
-            path = "/Users/faddenyin/Run/t14z.github.io/tools";
+            path = "/t14z.github.io/tools";
         }
         rootPath = new File(path).getParent();
     }
