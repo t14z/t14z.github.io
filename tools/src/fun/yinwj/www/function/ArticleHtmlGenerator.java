@@ -25,11 +25,6 @@ import java.util.Arrays;
  */
 public class ArticleHtmlGenerator {
 
-    private static final String OLD_EDIT_URL =
-            "https://github.com/jarvisyin/jarvisyin.github.io/edit/master/data/20190429_221134/readme.md";
-    private static final String EDIT_URL_BASE =
-            "https://github.com/t14z/t14z.github.io/edit/master/data/";
-
     private final Gson gson = new GsonBuilder().setDateFormat(DateUtils.dateStringType2).create();
     private final Parser parser;
     private final HtmlRenderer renderer;
@@ -90,7 +85,7 @@ public class ArticleHtmlGenerator {
 
             String sourceDir = f.getAbsolutePath();
             String targetDir = C.article + "/" + article.id;
-            generateArticle(sourceDir, targetDir, article, f.getName());
+            generateArticle(sourceDir, targetDir, article);
 
             // 目录内可能还有子目录文章，继续递归
             File[] sub = f.listFiles();
@@ -102,7 +97,7 @@ public class ArticleHtmlGenerator {
     }
 
     /** 生成单篇文章：复制资源文件，并把 readme.md 渲染为 index.html */
-    private void generateArticle(String src, String des, Article article, String dataDirName) throws Exception {
+    private void generateArticle(String src, String des, Article article) throws Exception {
         File sourceDir = new File(src);
         File target = new File(des);
         if (!target.exists()) {
@@ -124,7 +119,7 @@ public class ArticleHtmlGenerator {
             if (lower.equals("readme.md") || lower.equals("index.md")) {
                 String markdown = FileUtils.readFile(f);
                 String bodyHtml = renderer.render(parser.parse(markdown));
-                String html = buildPage(bodyHtml, article, dataDirName, name);
+                String html = buildPage(bodyHtml, article);
                 FileUtils.writeFile(des + "/index.html", html);
             } else {
                 FileUtils.copyFile(f.getPath(), des + "/" + name);
@@ -132,29 +127,11 @@ public class ArticleHtmlGenerator {
         }
     }
 
-    /** 套用页面模板，替换标题、正文和编辑链接 */
-    private String buildPage(String bodyHtml, Article article, String dataDirName, String mdFileName) {
-        String editUrl = EDIT_URL_BASE + urlEncode(dataDirName) + "/" + mdFileName;
+    /** 套用页面模板，替换标题和正文 */
+    private String buildPage(String bodyHtml, Article article) {
         return pageTemplate
                 .replace("${title}", article.title)
                 .replace("{title}", article.title)
-                .replace("{content}", bodyHtml)
-                .replace(OLD_EDIT_URL, editUrl);
-    }
-
-    /** 对目录名做 URL 编码（保留常见未保留字符，空格转 %20，中文逐字节 UTF-8 编码） */
-    private static String urlEncode(String s) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : s.getBytes(java.nio.charset.StandardCharsets.UTF_8)) {
-            int c = b & 0xFF;
-            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
-                    || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~') {
-                sb.append((char) c);
-            } else {
-                sb.append('%');
-                sb.append(String.format("%02X", c));
-            }
-        }
-        return sb.toString();
+                .replace("{content}", bodyHtml);
     }
 }

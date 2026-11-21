@@ -1,26 +1,64 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Begin Jekyll SEO tag v2.5.0 -->
-    <title>加盐hash保存密码的正确方式 | www.faddenyin.com</title>
+    <title>加盐hash保存密码的正确方式 | blog.256.cool</title>
     <meta name="description" content="加盐hash保存密码的正确方式" />
 
-    <!-- End Jekyll SEO tag -->
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!-- markdown 正文样式（在 Bootstrap 之后加载，覆盖默认排版） -->
     <link rel="stylesheet" href="../css/index.css">
+    <style>
+        body { background: #f6f8fa; }
+        .navbar-brand { font-weight: 600; }
+        .article-card { background: #fff; border: 1px solid #e1e4e8; border-radius: 6px; padding: 30px 36px; box-shadow: 0 1px 3px rgba(27,31,35,.06); }
+        .article-header { border-bottom: 1px solid #eaecef; padding-bottom: 16px; margin-bottom: 24px; }
+        .article-header h1 { font-size: 30px; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+        .article-meta { color: #586069; font-size: 13px; }
+        .markdown-body img { max-width: 100%; height: auto; }
+        .markdown-body pre { background: #f6f8fa; border-radius: 6px; padding: 16px; overflow: auto; }
+        .markdown-body table { width: 100%; border: 1px solid #dfe2e5; margin: 16px 0; }
+        .markdown-body th, .markdown-body td { border: 1px solid #dfe2e5; padding: 6px 13px; }
+        .markdown-body th { background: #f6f8fa; }
+        .markdown-body blockquote { border-left: 4px solid #dfe2e5; padding: 0 16px; color: #6a737d; margin: 16px 0; }
+        .back-top { position: fixed; right: 24px; bottom: 24px; z-index: 10; }
+        .footer { color: #6a737d; font-size: 12px; text-align: right; margin-top: 32px; padding-top: 16px; border-top: 1px solid #eaecef; }
+        @media (max-width: 767px) { .article-card { padding: 20px 18px; } .article-header h1 { font-size: 24px; } }
+    </style>
 </head>
 
 <body>
-    <div class="container-lg px-3 my-5 markdown-body">
-        <h1 id="title">加盐hash保存密码的正确方式</h1>
-        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
-            Author:Fadden Yin
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" style="color:#fff" href="../../index.html">首页</a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../../index.html">工作杂记</a></li>
+                </ul>
+            </div>
         </div>
-        <p><a href="http://drops.wooyun.org/papers/1066">References</a></p>
+    </nav>
+
+    <div class="container" style="margin-top:80px; margin-bottom:60px;">
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
+                <div class="article-card markdown-body">
+                    <div class="article-header">
+                        <h1 id="title">加盐hash保存密码的正确方式</h1>
+                    </div>
+                    <p><a href="http://drops.wooyun.org/papers/1066">References</a></p>
 <h2>背景</h2>
 <p>大多数的web开发者都会遇到设计用户账号系统的需求。账号系统最重要的一个方面就是如何保护用户的密码。一些大公司的用户数据库泄露事件也时有发生，所以我们必须采取一些措施来保护用户的密码，即使网站被攻破的情况下也不会造成较大的危害。保护密码最好的的方式就是使用带盐的密码hash(salted password hashing).对密码进行hash操作是一件很简单的事情，但是很多人都犯了错。接下来我希望可以详细的阐述如何恰当的对密码进行hash，以及为什么要这样做。</p>
 <h2>重要提醒</h2>
@@ -521,13 +559,18 @@ public class SHA256Test {
 }
 </code></pre>
 
-        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
-            This site is open source.
+                </div>
+                <div class="footer">This site is open source.</div>
+            </div>
         </div>
     </div>
+
+    <a href="#" class="btn btn-default back-top" title="回到顶部">↑ Top</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
+    <script src="https://cdn.bootcss.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
-        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
-        </script>
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
     <script>anchors.add();</script>
 </body>
 

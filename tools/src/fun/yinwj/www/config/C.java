@@ -22,6 +22,7 @@ public class C {
     public final static String css = rootPath + "/css";
     public final static String js = rootPath + "/js";
     public final static String README_MD = rootPath + "/README.md";
+    public final static String INDEX_HTML = rootPath + "/index.html";
 
     public final static String data = rootPath + "/data";
 
@@ -30,7 +31,12 @@ public class C {
     public final static String template_js = rootPath + "/template/js";
     public final static String template_readme_tp_md = C.rootPath + "/template/README.tp.md";
     public final static String template_readme_item_tp_md = C.rootPath + "/template/README.item.tp.md";
+    public final static String template_article_css = C.rootPath + "/template/article/css";
+    public final static String template_article_js = C.rootPath + "/template/article/js";
     public final static String template_article_readme_tp_md = C.rootPath + "/template/article/readme.tp.md";
+    public final static String template_article_index_tp_html = C.rootPath + "/template/article/index.tp.html";
+    public final static String template_index_tp_html = C.rootPath + "/template/index.tp.html";
+    public final static String template_index_item_tp_html = C.rootPath + "/template/index.item.tp.html";
 
 
 }

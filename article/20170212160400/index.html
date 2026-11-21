@@ -1,26 +1,64 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Begin Jekyll SEO tag v2.5.0 -->
-    <title>缓存置换算法 | www.faddenyin.com</title>
+    <title>缓存置换算法 | blog.256.cool</title>
     <meta name="description" content="缓存置换算法" />
 
-    <!-- End Jekyll SEO tag -->
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!-- markdown 正文样式（在 Bootstrap 之后加载，覆盖默认排版） -->
     <link rel="stylesheet" href="../css/index.css">
+    <style>
+        body { background: #f6f8fa; }
+        .navbar-brand { font-weight: 600; }
+        .article-card { background: #fff; border: 1px solid #e1e4e8; border-radius: 6px; padding: 30px 36px; box-shadow: 0 1px 3px rgba(27,31,35,.06); }
+        .article-header { border-bottom: 1px solid #eaecef; padding-bottom: 16px; margin-bottom: 24px; }
+        .article-header h1 { font-size: 30px; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+        .article-meta { color: #586069; font-size: 13px; }
+        .markdown-body img { max-width: 100%; height: auto; }
+        .markdown-body pre { background: #f6f8fa; border-radius: 6px; padding: 16px; overflow: auto; }
+        .markdown-body table { width: 100%; border: 1px solid #dfe2e5; margin: 16px 0; }
+        .markdown-body th, .markdown-body td { border: 1px solid #dfe2e5; padding: 6px 13px; }
+        .markdown-body th { background: #f6f8fa; }
+        .markdown-body blockquote { border-left: 4px solid #dfe2e5; padding: 0 16px; color: #6a737d; margin: 16px 0; }
+        .back-top { position: fixed; right: 24px; bottom: 24px; z-index: 10; }
+        .footer { color: #6a737d; font-size: 12px; text-align: right; margin-top: 32px; padding-top: 16px; border-top: 1px solid #eaecef; }
+        @media (max-width: 767px) { .article-card { padding: 20px 18px; } .article-header h1 { font-size: 24px; } }
+    </style>
 </head>
 
 <body>
-    <div class="container-lg px-3 my-5 markdown-body">
-        <h1 id="title">缓存置换算法</h1>
-        <div style="display: -webkit-flex; display: flex;flex-direction:row-reverse;">
-            Author:Fadden Yin
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" style="color:#fff" href="../../index.html">首页</a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../../index.html">工作杂记</a></li>
+                </ul>
+            </div>
         </div>
-        <p>Reference:</p>
+    </nav>
+
+    <div class="container" style="margin-top:80px; margin-bottom:60px;">
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
+                <div class="article-card markdown-body">
+                    <div class="article-header">
+                        <h1 id="title">缓存置换算法</h1>
+                    </div>
+                    <p>Reference:</p>
 <p><a href="http://blog.163.com/shi_shun/blog/static/237078492010420320196/">RAND算法,FIFO算法,LFU算法,LRU算法,OPT算法</a></p>
 <p><a href="http://www.open-open.com/lib/view/open1401935263431.html">十种常用的缓存替换算法</a></p>
 <p><a href="http://www.cnblogs.com/dolphin0520/p/3749259.html">缓存算法（页面置换算法）-FIFO、LFU、LRU</a></p>
@@ -65,13 +103,18 @@ sizef: f的size，单位字节</p>
 <h2>OPT（OPTimal replacement algorithm，最优替换算法）</h2>
 <p>上面介绍的几种页面替换算法主要是以主存储器中页面调度情况的历史信息为依据的，它假设将来主存储器中的页面调度情况与过去一段时间内主存储器中的页面调度情况是相同的。显然，这种假设不总是正确的。最好的算法应该是选择将来最久不被访问的页面作为被替换的页面，这种替换算法的命中率一定是最高的，它就是最优替换算法。</p>
 
-        <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
-            This site is open source.
+                </div>
+                <div class="footer">This site is open source.</div>
+            </div>
         </div>
     </div>
+
+    <a href="#" class="btn btn-default back-top" title="回到顶部">↑ Top</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
+    <script src="https://cdn.bootcss.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
-        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous">
-        </script>
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
     <script>anchors.add();</script>
 </body>
 
