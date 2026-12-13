@@ -37,6 +37,8 @@ public class C {
     public final static String template_article_index_tp_html = C.rootPath + "/template/article/index.tp.html";
     public final static String template_index_tp_html = C.rootPath + "/template/index.tp.html";
     public final static String template_index_item_tp_html = C.rootPath + "/template/index.item.tp.html";
+    /** 公共导航栏模板：由 NavGenerator 按页面层级替换 {base} 后注入各页面 */
+    public final static String template_nav_tp_html = C.rootPath + "/template/nav.tp.html";
 
 
 }

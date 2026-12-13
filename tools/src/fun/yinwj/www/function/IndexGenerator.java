@@ -52,7 +52,9 @@ public class IndexGenerator {
                     .replace("{{datetime}}", datetime));
         }
 
-        FileUtils.writeFile(C.INDEX_HTML, pageTemplate.replace("{{content}}", sb.toString()));
+        // 注入公共导航栏：首页位于站点根目录，链接前缀为空
+        String html = NavGenerator.inject(pageTemplate, "");
+        FileUtils.writeFile(C.INDEX_HTML, html.replace("{{content}}", sb.toString()));
     }
 
     /** 递归扫描 data 目录，过滤规则与 ArticleHtmlGenerator 一致 */

@@ -29,6 +29,7 @@ public class ArticleHtmlGenerator {
     private final Parser parser;
     private final HtmlRenderer renderer;
     private final String pageTemplate;
+    private final String navbarHtml;
 
     public ArticleHtmlGenerator() throws Exception {
         // flexmark 0.42.6 使用 MutableDataSet + DataKey 配置扩展
@@ -40,6 +41,8 @@ public class ArticleHtmlGenerator {
         parser = Parser.builder(options).build();
         renderer = HtmlRenderer.builder(options).build();
         pageTemplate = FileUtils.readFile(C.template_article_index_tp_html);
+        // 文章页位于 article/{id}/ 下，导航链接需回退两级；所有文章页共用，渲染一次即可
+        navbarHtml = NavGenerator.render("../../");
     }
 
     public void action() throws Exception {
@@ -130,6 +133,7 @@ public class ArticleHtmlGenerator {
     /** 套用页面模板，替换标题和正文 */
     private String buildPage(String bodyHtml, Article article) {
         return pageTemplate
+                .replace("{navbar}", navbarHtml)
                 .replace("${title}", article.title)
                 .replace("{title}", article.title)
                 .replace("{content}", bodyHtml);
