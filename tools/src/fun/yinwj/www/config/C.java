@@ -23,6 +23,7 @@ public class C {
     public final static String js = rootPath + "/js";
     public final static String README_MD = rootPath + "/README.md";
     public final static String INDEX_HTML = rootPath + "/index.html";
+    public final static String TECH_HTML = rootPath + "/tech.html";
     public final static String RECIPES_HTML = rootPath + "/recipes.html";
 
     public final static String data = rootPath + "/data";
@@ -40,6 +41,8 @@ public class C {
     public final static String template_index_item_tp_html = C.rootPath + "/template/index.item.tp.html";
     /** 公共导航栏模板：由 NavGenerator 按页面层级替换 {base} 后注入各页面 */
     public final static String template_nav_tp_html = C.rootPath + "/template/nav.tp.html";
+    /** 技术工作页模板 */
+    public final static String template_tech_tp_html = C.rootPath + "/template/tech.tp.html";
     /** 家常菜谱页模板 */
     public final static String template_recipes_tp_html = C.rootPath + "/template/recipes.tp.html";
 

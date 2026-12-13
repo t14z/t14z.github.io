@@ -32,7 +32,17 @@ public class IndexGenerator {
     private String itemTemplate;
 
     public void action() throws Exception {
-        pageTemplate = FileUtils.readFile(C.template_index_tp_html);
+        generate(C.template_index_tp_html, C.INDEX_HTML);
+    }
+
+    /**
+     * 生成文章列表页。
+     *
+     * @param pageTemplatePath 页面模板路径
+     * @param outputPath       输出文件路径
+     */
+    public void generate(String pageTemplatePath, String outputPath) throws Exception {
+        pageTemplate = FileUtils.readFile(pageTemplatePath);
         itemTemplate = FileUtils.readFile(C.template_index_item_tp_html);
 
         File dataDir = new File(C.data);
@@ -52,9 +62,9 @@ public class IndexGenerator {
                     .replace("{{datetime}}", datetime));
         }
 
-        // 注入公共导航栏：首页位于站点根目录，链接前缀为空
+        // 注入公共导航栏：页面位于站点根目录，链接前缀为空
         String html = NavGenerator.inject(pageTemplate, "");
-        FileUtils.writeFile(C.INDEX_HTML, html.replace("{{content}}", sb.toString()));
+        FileUtils.writeFile(outputPath, html.replace("{{content}}", sb.toString()));
     }
 
     /** 递归扫描 data 目录，过滤规则与 ArticleHtmlGenerator 一致 */
