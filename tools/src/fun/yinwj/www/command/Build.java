@@ -5,6 +5,7 @@ import fun.yinwj.www.function.CopyStaticFile;
 import fun.yinwj.www.function.DeleteOut;
 import fun.yinwj.www.function.IndexGenerator;
 import fun.yinwj.www.function.ReadmeGenerator;
+import fun.yinwj.www.function.RecipesGenerator;
 
 
 public class Build {
@@ -21,6 +22,9 @@ public class Build {
 
         System.out.println("generate index files");
         new IndexGenerator().action();
+
+        System.out.println("generate recipes page");
+        new RecipesGenerator().action();
 
         System.out.println("generate README.md");
         new ReadmeGenerator().action();
