@@ -9,7 +9,7 @@
     <meta name="description" content="Android 音视频开发参考资料" />
 
     <!-- Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.3.7/css/bootstrap.min.css">
     <!-- markdown 正文样式（在 Bootstrap 之后加载，覆盖默认排版） -->
     <link rel="stylesheet" href="../css/index.css">
     <style>
@@ -83,8 +83,12 @@
 
     <a href="#" class="btn btn-default back-top" title="回到顶部">↑ Top</a>
 
-    <script src="https://cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
-    <script src="https://cdn.bootcss.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- 移动端导航栏的展开/收起依赖 Bootstrap 的 collapse 插件，而它强依赖 jQuery -->
+    <!-- 加载顺序：jQuery -> Bootstrap -> anchor.js，不能颠倒 -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- CDN 失败时回退到本地 jQuery（文章页位于 article/{id}/，故相对路径为 ../../js/） -->
+    <script>window.jQuery || document.write('<script src="../../js/jquery.min.js"><\/script>')</script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
         integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
     <script>anchors.add();</script>
