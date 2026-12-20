@@ -55,19 +55,19 @@ public class ReadmeGenerator {
         //* read item file
         String itemStr = FileUtils.readFile(C.template_readme_item_tp_md);
 
-        //* replace index item {{title}} {{datetime}} {{id}} and add to itemsStr
+        //* replace index item ${title} ${datetime} ${id} and add to itemsStr
         StringBuffer sb = new StringBuffer();
         for (Article i : articles) {
             String id = i.id;
             String title = i.title;
             String datetime = DateUtils.dateToString(i.datetime, DateUtils.dateStringType2);
 
-            sb.append(itemStr.replace("{{title}}", title).replace("{{id}}", id).replace("{{datetime}}", datetime));
+            sb.append(itemStr.replace("${title}", title).replace("${id}", id).replace("${datetime}", datetime));
         }
         String itemsStr = sb.toString();
 
-        // * replace index {{content}} to itemsStr;
-        templateStr = templateStr.replace("{{content}}", itemsStr);
+        // * replace index ${content} to itemsStr;
+        templateStr = templateStr.replace("${content}", itemsStr);
 
         // * write indexIndexTemplateStr to /index.html
         FileUtils.writeFile(C.README_MD, templateStr);

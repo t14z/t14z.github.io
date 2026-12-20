@@ -6,6 +6,7 @@ import fun.yinwj.www.bean.Article;
 import fun.yinwj.www.config.C;
 import fun.yinwj.www.utils.DateUtils;
 import fun.yinwj.www.utils.FileUtils;
+import fun.yinwj.www.utils.JspTemplate;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -35,8 +36,8 @@ public class HomeGenerator {
     private String itemTemplate;
 
     public void action() throws Exception {
-        pageTemplate = FileUtils.readFile(C.template_home_tp_html);
-        itemTemplate = FileUtils.readFile(C.template_home_item_tp_html);
+        pageTemplate = JspTemplate.read(C.template_home_jsp);
+        itemTemplate = JspTemplate.read(C.template_home_item_jsp);
 
         File dataDir = new File(C.data);
         File[] list = dataDir.listFiles();
@@ -51,8 +52,8 @@ public class HomeGenerator {
 
         // 注入公共导航栏：首页位于站点根目录，base 为空
         String html = NavGenerator.inject(pageTemplate, "");
-        html = html.replace("{{items}}", itemsHtml)
-                .replace("{{empty}}", empty);
+        html = html.replace("${items}", itemsHtml)
+                .replace("${empty}", empty);
 
         FileUtils.writeFile(C.INDEX_HTML, html);
     }
@@ -129,10 +130,10 @@ public class HomeGenerator {
         for (Article a : articles) {
             String datetime = a.datetime == null ? "" : DateUtils.dateToString(a.datetime, DateUtils.dateStringType2);
             sb.append(itemTemplate
-                    .replace("{{id}}", a.id)
-                    .replace("{{title}}", a.title)
-                    .replace("{{datetime}}", datetime)
-                    .replace("{{gallery}}", renderGallery(a)));
+                    .replace("${id}", a.id)
+                    .replace("${title}", a.title)
+                    .replace("${datetime}", datetime)
+                    .replace("${gallery}", renderGallery(a)));
         }
         return sb.toString();
     }

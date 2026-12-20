@@ -1,3 +1,4 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="zh-CN">
 
@@ -7,11 +8,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="format-detection" content="telephone=yes">
     <meta name="baidu-site-verification" content="xjJVwPCw94" />
-    <meta name="description" content="技术工作 - Android、Java、Web、运维等技术文章归档">
+    <!-- 上述3个meta标签*必须*放在最前面，任何其他内容都*必须*跟随其后！ -->
+    <meta name="description" content="尹伟杰">
     <meta name="author" content="yinweijie,尹伟杰">
-    <meta name="Keywords" content="技术,Android,Java,Spring,Linux,Web,尹伟杰">
+    <meta name="Keywords" content="尹伟杰">
 
-    <title>技术工作 | 尹伟杰的BLOG</title>
+    <title>尹伟杰的BLOG</title>
 
     <!-- Bootstrap core CSS -->
     <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
@@ -30,12 +32,12 @@
 
 <body>
 
-    {navbar}
+    ${navbar}
 
     <div class="container">
         <div class="row">
             <div class="col-md-10 col-md-offset-1 article_list">
-                {{content}}
+                ${content}
             </div>
         </div>
     </div>

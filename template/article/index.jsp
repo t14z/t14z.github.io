@@ -1,3 +1,4 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="zh-CN">
 
@@ -5,7 +6,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title} | blog.256.cool</title>
+    <title>${title} | blog.256.cool</title>
     <meta name="description" content="${title}" />
 
     <!-- Bootstrap -->
@@ -73,16 +74,16 @@
 </head>
 
 <body>
-    {navbar}
+    ${navbar}
 
     <div class="container article-container" style="margin-top:80px; margin-bottom:60px;">
         <div class="row">
             <div class="col-md-10 col-md-offset-1">
                 <div class="article-card markdown-body">
                     <div class="article-header">
-                        <h1 id="title">{title}</h1>
+                        <h1 id="title">${title}</h1>
                     </div>
-                    {content}
+                    ${content}
                 </div>
                 <div class="footer">This site is open source.</div>
             </div>

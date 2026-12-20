@@ -12,6 +12,7 @@ import fun.yinwj.www.bean.Article;
 import fun.yinwj.www.config.C;
 import fun.yinwj.www.utils.DateUtils;
 import fun.yinwj.www.utils.FileUtils;
+import fun.yinwj.www.utils.JspTemplate;
 
 import java.io.File;
 import java.util.Arrays;
@@ -21,7 +22,7 @@ import java.util.Arrays;
  *
  * <p>取代旧的 CopyArticle：不再把 markdown 原文塞进模板，而是用 flexmark 的
  * GFM 扩展（表格、删除线、自动链接）把 markdown 真正渲染为 HTML，再套用
- * template/article/index.tp.html 页面模板，输出 index.html。</p>
+ * template/article/index.jsp 页面模板（JSP EL 标记位），输出 index.html。</p>
  */
 public class ArticleHtmlGenerator {
 
@@ -40,7 +41,7 @@ public class ArticleHtmlGenerator {
                 AutolinkExtension.create()));
         parser = Parser.builder(options).build();
         renderer = HtmlRenderer.builder(options).build();
-        pageTemplate = FileUtils.readFile(C.template_article_index_tp_html);
+        pageTemplate = JspTemplate.read(C.template_article_index_jsp);
         // 文章页位于 article/{id}/ 下，导航链接需回退两级；所有文章页共用，渲染一次即可
         navbarHtml = NavGenerator.render("../../");
     }
@@ -130,12 +131,11 @@ public class ArticleHtmlGenerator {
         }
     }
 
-    /** 套用页面模板，替换标题和正文 */
+    /** 套用页面模板，替换 JSP EL 标记位（导航栏、标题、正文） */
     private String buildPage(String bodyHtml, Article article) {
         return pageTemplate
-                .replace("{navbar}", navbarHtml)
+                .replace("${navbar}", navbarHtml)
                 .replace("${title}", article.title)
-                .replace("{title}", article.title)
-                .replace("{content}", bodyHtml);
+                .replace("${content}", bodyHtml);
     }
 }

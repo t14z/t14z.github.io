@@ -36,19 +36,19 @@ public class C {
     public final static String template_article_css = C.rootPath + "/template/article/css";
     public final static String template_article_js = C.rootPath + "/template/article/js";
     public final static String template_article_readme_tp_md = C.rootPath + "/template/article/readme.tp.md";
-    public final static String template_article_index_tp_html = C.rootPath + "/template/article/index.tp.html";
-    public final static String template_index_tp_html = C.rootPath + "/template/index.tp.html";
-    public final static String template_index_item_tp_html = C.rootPath + "/template/index.item.tp.html";
-    /** 公共导航栏模板：由 NavGenerator 按页面层级替换 {base} 后注入各页面 */
-    public final static String template_nav_tp_html = C.rootPath + "/template/nav.tp.html";
+    public final static String template_article_index_jsp = C.rootPath + "/template/article/index.jsp";
+    public final static String template_index_jsp = C.rootPath + "/template/index.jsp";
+    public final static String template_index_item_jsp = C.rootPath + "/template/index.item.jsp";
+    /** 公共导航栏模板：由 NavGenerator 按页面层级替换 ${base} 后注入各页面 */
+    public final static String template_nav_jsp = C.rootPath + "/template/nav.jsp";
     /** 首页模板（Mundana 风格图文推荐页） */
-    public final static String template_home_tp_html = C.rootPath + "/template/home.tp.html";
+    public final static String template_home_jsp = C.rootPath + "/template/home.jsp";
     /** 首页推荐 Item 模板 */
-    public final static String template_home_item_tp_html = C.rootPath + "/template/home.item.tp.html";
+    public final static String template_home_item_jsp = C.rootPath + "/template/home.item.jsp";
     /** 技术工作页模板 */
-    public final static String template_tech_tp_html = C.rootPath + "/template/tech.tp.html";
+    public final static String template_tech_jsp = C.rootPath + "/template/tech.jsp";
     /** 家常菜谱页模板 */
-    public final static String template_recipes_tp_html = C.rootPath + "/template/recipes.tp.html";
+    public final static String template_recipes_jsp = C.rootPath + "/template/recipes.jsp";
 
 
 }

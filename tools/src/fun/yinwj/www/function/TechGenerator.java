@@ -12,6 +12,6 @@ import fun.yinwj.www.config.C;
 public class TechGenerator {
 
     public void action() throws Exception {
-        new IndexGenerator().generate(C.template_tech_tp_html, C.TECH_HTML);
+        new IndexGenerator().generate(C.template_tech_jsp, C.TECH_HTML);
     }
 }
