@@ -3,7 +3,7 @@ package fun.yinwj.www.command;
 import fun.yinwj.www.function.ArticleHtmlGenerator;
 import fun.yinwj.www.function.CopyStaticFile;
 import fun.yinwj.www.function.DeleteOut;
-import fun.yinwj.www.function.IndexGenerator;
+import fun.yinwj.www.function.HomeGenerator;
 import fun.yinwj.www.function.ReadmeGenerator;
 import fun.yinwj.www.function.RecipesGenerator;
 import fun.yinwj.www.function.TechGenerator;
@@ -21,8 +21,8 @@ public class Build {
         System.out.println("generate article html");
         new ArticleHtmlGenerator().action();
 
-        System.out.println("generate index files");
-        new IndexGenerator().action();
+        System.out.println("generate home page");
+        new HomeGenerator().action();
 
         System.out.println("generate tech page");
         new TechGenerator().action();

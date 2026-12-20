@@ -41,6 +41,10 @@ public class C {
     public final static String template_index_item_tp_html = C.rootPath + "/template/index.item.tp.html";
     /** 公共导航栏模板：由 NavGenerator 按页面层级替换 {base} 后注入各页面 */
     public final static String template_nav_tp_html = C.rootPath + "/template/nav.tp.html";
+    /** 首页模板（Mundana 风格图文推荐页） */
+    public final static String template_home_tp_html = C.rootPath + "/template/home.tp.html";
+    /** 首页推荐 Item 模板 */
+    public final static String template_home_item_tp_html = C.rootPath + "/template/home.item.tp.html";
     /** 技术工作页模板 */
     public final static String template_tech_tp_html = C.rootPath + "/template/tech.tp.html";
     /** 家常菜谱页模板 */
