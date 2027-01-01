@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "key": "tech",
+      "title": "技术工作",
+      "url": "tech.html",
+      "visible": true
+    },
+    {
+      "key": "recipes",
+      "title": "家常便饭",
+      "url": "recipes.html",
+      "visible": true
+    }
+  ]
+}
