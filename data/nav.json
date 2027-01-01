@@ -13,6 +13,12 @@
       "visible": true
     },
     {
+      "key": "test",
+      "title": "新导航项",
+      "url": "test.html",
+      "visible": true
+    },
+    {
       "key": "about",
       "title": "关于我",
       "url": "about.html",
