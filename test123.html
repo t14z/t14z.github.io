@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=yes">
+    <meta name="description" content="aa - 尹伟杰的BLOG">
+    <meta name="author" content="yinweijie,尹伟杰">
+
+    <title>aa - 尹伟杰的BLOG</title>
+
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://v3.bootcss.com/assets/css/ie10-viewport-bug-workaround.css" rel="stylesheet">
+    <!--[if lt IE 9]>
+      <script src="https://cdn.bootcdn.net/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://cdn.bootcdn.net/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <link href="css/index.css" rel="stylesheet">
+    <link href="css/home.css" rel="stylesheet">
+    <style>
+      .nav-page-empty { margin-top: 18px; }
+      /* 内容不足一屏时也让页脚贴在页面底部 */
+      body { min-height: 100vh; display: flex; flex-direction: column; }
+      .home-main { flex: 1 0 auto; }
+      .home-footer { flex: 0 0 auto; margin-top: auto; }
+      @media (max-width: 767px) { .home-main { width: 100%; } }
+    </style>
+</head>
+
+<body>
+
+    <!-- Fixed navbar（公共导航栏：链接前缀与导航项由生成器按页面层级和 data/nav.json 渲染） -->
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar"
+                    aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" style="color:#fff" href="index.html">首页</a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="tech.html">技术工作</a></li>
+                    <li><a href="recipes.html">家常便饭</a></li>
+                    <li><a href="test.html">新导航项</a></li>
+                    <li><a href="test123.html">aa</a></li>
+                    <li><a href="about.html">关于我</a></li>
+                </ul>
+            </div>
+            <!--/.nav-collapse -->
+        </div>
+    </nav>
+
+
+    <!-- nav-placeholder-page -->
+    <div class="container home-main">
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
+                <section class="home-section">
+                    <h2 class="h3">aa</h2>
+                    <div class="alert alert-info nav-page-empty">暂无内容，敬请期待。</div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <footer class="home-footer">
+        <div class="container">
+            <p>&copy; 尹伟杰的BLOG</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')</script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://v3.bootcss.com/assets/js/ie10-viewport-bug-workaround.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
