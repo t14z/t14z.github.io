@@ -30,7 +30,7 @@
 
 <body>
 
-        <!-- Fixed navbar（公共导航栏： 由生成器按页面层级替换） -->
+        <!-- Fixed navbar（公共导航栏：链接前缀与导航项由生成器按页面层级和 data/nav.json 渲染） -->
     <nav class="navbar navbar-inverse navbar-fixed-top">
         <div class="container">
             <div class="navbar-header">
@@ -47,6 +47,7 @@
                 <ul class="nav navbar-nav">
                     <li><a href="tech.html">技术工作</a></li>
                     <li><a href="recipes.html">家常便饭</a></li>
+                    <li><a href="about.html">关于我</a></li>
                 </ul>
             </div>
             <!--/.nav-collapse -->
@@ -56,14 +57,8 @@
 
     <div class="container">
         <div class="row">
-            <div class="col-md-10 col-md-offset-1 article_list" style="padding: 30px 36px;">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="alert alert-info" style="margin-bottom: 0;">
-                            <strong>整理中</strong>　菜谱内容正在陆续补充，欢迎稍后回来看看。
-                        </div>
-                    </div>
-                </div>
+            <div class="col-md-10 col-md-offset-1 article_list">
+                <div class="row"><div class="col-md-12"><div class="alert alert-info" style="margin-bottom: 0;"><strong>家常便饭</strong>　暂无文章，欢迎稍后回来看看。</div></div></div>
             </div>
         </div>
     </div>
@@ -77,6 +72,7 @@
     <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')</script>
     <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script src="https://v3.bootcss.com/assets/js/ie10-viewport-bug-workaround.js"></script>
+    <script src="js/index.js"></script>
 </body>
 
 </html>

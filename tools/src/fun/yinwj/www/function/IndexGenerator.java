@@ -43,13 +43,24 @@ public class IndexGenerator {
      * @param outputPath       输出文件路径
      */
     public void generate(String pageTemplatePath, String outputPath) throws Exception {
+        generate(pageTemplatePath, outputPath, null);
+    }
+
+    /**
+     * 生成文章列表页，可按分类循环筛选。
+     *
+     * @param pageTemplatePath 页面模板路径
+     * @param outputPath       输出文件路径
+     * @param category         只列出该分类的文章；为 null 时列出全部（首页/全站归档）
+     */
+    public void generate(String pageTemplatePath, String outputPath, String category) throws Exception {
         pageTemplate = JspTemplate.read(pageTemplatePath);
         itemTemplate = JspTemplate.read(C.template_index_item_jsp);
 
         File dataDir = new File(C.data);
         File[] list = dataDir.listFiles();
         if (list != null) {
-            scanDirectory(list);
+            scanDirectory(list, category);
         }
 
         Collections.sort(articles, new ArticleComparator());
@@ -63,13 +74,22 @@ public class IndexGenerator {
                     .replace("${datetime}", datetime));
         }
 
+        // 分类页暂无文章时给出明确空态提示，避免页面一片空白像是没生成
+        if (sb.length() == 0 && category != null) {
+            String label = "recipes".equalsIgnoreCase(category) ? "家常便饭" : "技术工作";
+            sb.append("<div class=\"row\"><div class=\"col-md-12\">")
+                    .append("<div class=\"alert alert-info\" style=\"margin-bottom: 0;\">")
+                    .append("<strong>").append(label).append("</strong>　暂无文章，欢迎稍后回来看看。")
+                    .append("</div></div></div>");
+        }
+
         // 注入公共导航栏：页面位于站点根目录，链接前缀为空
         String html = NavGenerator.inject(pageTemplate, "");
         FileUtils.writeFile(outputPath, html.replace("${content}", sb.toString()));
     }
 
-    /** 递归扫描 data 目录，过滤规则与 ArticleHtmlGenerator 一致 */
-    private void scanDirectory(File[] list) throws Exception {
+    /** 递归扫描 data 目录，过滤规则与 ArticleHtmlGenerator 一致；category 非空时只收录该分类 */
+    private void scanDirectory(File[] list, String category) throws Exception {
         for (File f : list) {
             if (!f.isDirectory()) {
                 continue;
@@ -79,7 +99,7 @@ public class IndexGenerator {
 
             if (parts.length <= 1) {
                 if (sub != null) {
-                    scanDirectory(sub);
+                    scanDirectory(sub, category);
                 }
                 continue;
             }
@@ -90,18 +110,22 @@ public class IndexGenerator {
             File infoFile = new File(f, "info.json");
             if (!infoFile.exists()) {
                 if (sub != null) {
-                    scanDirectory(sub);
+                    scanDirectory(sub, category);
                 }
                 continue;
             }
 
             Article article = gson.fromJson(FileUtils.readFile(infoFile), Article.class);
-            article.number = parts[0];
-            article.title = parts[1];
-            articles.add(article);
+            String articleCategory = article.category == null || article.category.isBlank()
+                    ? "tech" : article.category.trim();
+            if (category == null || category.equalsIgnoreCase(articleCategory)) {
+                article.number = parts[0];
+                article.title = parts[1];
+                articles.add(article);
+            }
 
             if (sub != null) {
-                scanDirectory(sub);
+                scanDirectory(sub, category);
             }
         }
     }

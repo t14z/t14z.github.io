@@ -39,8 +39,12 @@ public class C {
     public final static String template_article_index_jsp = C.rootPath + "/template/article/index.jsp";
     public final static String template_index_jsp = C.rootPath + "/template/index.jsp";
     public final static String template_index_item_jsp = C.rootPath + "/template/index.item.jsp";
-    /** 公共导航栏模板：由 NavGenerator 按页面层级替换 ${base} 后注入各页面 */
+    /** 公共导航栏模板：由 NavGenerator 按页面层级替换 ${base}、按 data/nav.json 渲染 ${navItems} 后注入各页面 */
     public final static String template_nav_jsp = C.rootPath + "/template/nav.jsp";
+    /** 公共导航项模板（单个 <li>）：后台 NavService 与生成器共用同一份，占位符 ${base} ${url} ${title} */
+    public final static String template_nav_item_jsp = C.rootPath + "/template/nav-item.jsp";
+    /** 导航数据文件：与后台管理共用一份 JSON */
+    public final static String nav_json = C.data + "/nav.json";
     /** 首页模板（Mundana 风格图文推荐页） */
     public final static String template_home_jsp = C.rootPath + "/template/home.jsp";
     /** 首页推荐 Item 模板 */

@@ -1,4 +1,4 @@
-    <!-- Fixed navbar（公共导航栏：${base} 由生成器按页面层级替换） -->
+    <!-- Fixed navbar（公共导航栏：链接前缀与导航项由生成器按页面层级和 data/nav.json 渲染） -->
     <nav class="navbar navbar-inverse navbar-fixed-top">
         <div class="container">
             <div class="navbar-header">
@@ -13,9 +13,7 @@
             </div>
             <div id="navbar" class="collapse navbar-collapse">
                 <ul class="nav navbar-nav">
-                    <li><a href="${base}tech.html">技术工作</a></li>
-                    <li><a href="${base}recipes.html">家常便饭</a></li>
-                </ul>
+${navItems}                </ul>
             </div>
             <!--/.nav-collapse -->
         </div>

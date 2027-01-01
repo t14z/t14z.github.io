@@ -11,6 +11,12 @@
       "title": "家常便饭",
       "url": "recipes.html",
       "visible": true
+    },
+    {
+      "key": "about",
+      "title": "关于我",
+      "url": "about.html",
+      "visible": true
     }
   ]
 }

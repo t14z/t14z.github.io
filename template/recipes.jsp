@@ -35,14 +35,8 @@
 
     <div class="container">
         <div class="row">
-            <div class="col-md-10 col-md-offset-1 article_list" style="padding: 30px 36px;">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="alert alert-info" style="margin-bottom: 0;">
-                            <strong>整理中</strong>　菜谱内容正在陆续补充，欢迎稍后回来看看。
-                        </div>
-                    </div>
-                </div>
+            <div class="col-md-10 col-md-offset-1 article_list">
+                ${content}
             </div>
         </div>
     </div>
@@ -56,6 +50,7 @@
     <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')</script>
     <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script src="https://v3.bootcss.com/assets/js/ie10-viewport-bug-workaround.js"></script>
+    <script src="js/index.js"></script>
 </body>
 
 </html>
