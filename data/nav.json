@@ -28,7 +28,7 @@
       "key": "about",
       "title": "关于我",
       "url": "about.html",
-      "visible": true
+      "visible": false
     }
   ]
 }
